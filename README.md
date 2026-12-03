@@ -9,7 +9,6 @@ deployed as one Vercel project.
 
 ```text
 jamienisbet/
-├── CLAUDE.md            identity and routing for an agent session
 ├── README.md            you are here
 ├── BRAND.md             the brand guide: voice, visual foundations, iconography
 │
@@ -24,12 +23,7 @@ jamienisbet/
 ├── tokens/              the brand tokens, one CSS file per concern: the brand source of truth
 ├── styles.css           Tailwind v4 + shadcn theme entry (app/globals.css imports it once)
 ├── tokens.css           the variables-only layer for static HTML and email
-├── assets/              logo artwork (logo/), the social card and email signature (brand/)
-│
-└── .icm/
-    ├── _system/         the pipeline of the BAXTER blueprint. Start at _system/ROUTER.md
-    ├── intake/          the tickets: epics and triage stubs
-    └── runs/            one folder for each open run: the spec, the status, the handoff
+└── assets/              logo artwork (logo/), the social card and email signature (brand/)
 ```
 
 ## How it runs
@@ -39,9 +33,10 @@ jamienisbet/
   `lib/contact-schema.ts`. It posts the lead to the desk's pool API and mails Jamie through
   Resend. The desk (`legible-consulting/house`) holds the business state. This repo holds
   none. The variables the form needs are in [`.env.example`](.env.example).
-- **Tickets** for this repo are markdown stubs in [`.icm/intake/`](.icm/intake/README.md).
-- **CI** (`.github/workflows/ci.yml`) runs lint, typecheck and build. `icm.yml` checks the
-  pipeline files. CI is the source of truth. Do not run checks locally.
+- **Tickets** for this repo are in Linear, team JAM, project jamienisbet.
+- **CI** (`.github/workflows/ci.yml`) scans for secrets, lints the workflows, and runs lint,
+  typecheck and test (and the migrations from zero, when the repo has them). CI is the
+  source of truth. Do not run checks locally.
 
 ## The content
 

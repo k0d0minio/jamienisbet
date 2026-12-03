@@ -9,11 +9,6 @@
 
 @import "../styles.css";
 
-/* Tailwind scans the repo root for class names. The work layer and the
-   agent config are prose, not markup: keep their words out of the CSS. */
-@source not "../.icm";
-@source not "../.claude";
-
 /* Sticky-header anchor offset for the single-page nav. 88px: the bar carries
    the full logo, whose wordmark needs the 64px it gets inside that height. */
 :root {
