@@ -1,6 +1,5 @@
-# The blueprint owns this file. An update of the blueprint replaces it: do not edit it.
-# The steps of the job code are in .icm/_system/ci/code.sh.
 # CI is the source of truth: these checks do not run on a computer of a person.
+# The job "code" is the required check of the default branch.
 name: ci
 on:
   push:
@@ -13,9 +12,6 @@ permissions:
 defaults:
   run:
     shell: bash
-# The Node version is the one of .nvmrc. A repo with no .nvmrc gets this one.
-env:
-  NODE_DEFAULT: "22"
 
 jobs:
   secrets:
@@ -59,56 +55,50 @@ jobs:
       - name: actionlint
         run: ./actionlint -color
 
-  icm-only:
-    # A push to a pull request that changes only the records of a run (the close-out
-    # commit of release.sh) does not run the jobs code and database again, when the check
-    # code is green on an earlier commit of the branch (rc25, JAM-570). Each doubt gives the
-    # full CI. The rules are in .icm/_system/ci/icm-only.sh. A push to the default branch
-    # always runs the full CI.
-    if: github.event_name == 'pull_request' && github.event.action == 'synchronize' && !github.event.pull_request.draft
-    runs-on: ubuntu-latest
-    permissions:
-      contents: read
-      checks: read
-    outputs:
-      skip: ${{ steps.records.outputs.skip }}
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          sparse-checkout: .icm/_system/ci
-          persist-credentials: false
-      - id: records
-        env:
-          EVENT: ${{ github.event_name }}
-          ACTION: ${{ github.event.action }}
-          BEFORE: ${{ github.event.before }}
-          AFTER: ${{ github.event.pull_request.head.sha }}
-          GH_REPO: ${{ github.repository }}
-          GH_TOKEN: ${{ github.token }}
-        run: bash .icm/_system/ci/icm-only.sh
-
   code:
-    # "!cancelled()": the job runs when the job icm-only is skipped (a push to the default
-    # branch, a new pull request) or fails.
-    needs: icm-only
-    if: ${{ !cancelled() && (github.event_name != 'pull_request' || !github.event.pull_request.draft) && needs.icm-only.outputs.skip != 'true' }}
+    if: github.event_name != 'pull_request' || !github.event.pull_request.draft
     runs-on: ubuntu-latest
     concurrency:
       group: code-${{ github.ref }}
       cancel-in-progress: true
-
+    # An empty Postgres for the job: each migration applies from zero, then the tests read it.
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_USER: ci
+          POSTGRES_PASSWORD: ci
+          POSTGRES_DB: ci
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U ci" --health-interval 5s --health-timeout 5s
+          --health-retries 10
     env:
       BASE_REF: ${{ github.base_ref }}
-
+      DATABASE_URL: postgres://ci:ci@localhost:5432/ci
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
           persist-credentials: false
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
-        if: hashFiles('package.json') != ''
         with:
-          node-version-file: ${{ hashFiles('.nvmrc') != '' && '.nvmrc' || '' }}
-          node-version: ${{ hashFiles('.nvmrc') == '' && env.NODE_DEFAULT || '' }}
-      - run: bash .icm/_system/ci/code.sh
-
+          node-version-file: .nvmrc
+      - name: Install
+        run: |
+          corepack enable
+          pnpm install --frozen-lockfile
+      - name: Checks
+        run: |
+          has() { jq -e --arg s "$1" '.scripts[$s] // empty' package.json >/dev/null; }
+          if [ -n "$BASE_REF" ] && has check:migrations; then
+            pnpm run check:migrations --base "origin/$BASE_REF"
+          fi
+          if has db:migrate; then
+            echo "the migrations from zero, on the database of the job"
+            pnpm run db:migrate
+            if has db:verify; then pnpm run db:verify; fi
+          fi
+          for s in lint typecheck test; do
+            if has "$s"; then pnpm run "$s"; else echo "no script '$s': skipped"; fi
+          done
