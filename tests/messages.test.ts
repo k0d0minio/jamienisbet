@@ -80,3 +80,19 @@ describe("the copy in en, fr, pt", () => {
     }
   })
 })
+
+// BRAND.md, "Person": first person singular, never "we" (JAM-671, tester line 6).
+const PLURAL: Record<(typeof LOCALES)[number], RegExp> = {
+  en: /\b(we|we're|we'll|we've|our|ours|us)\b/i,
+  fr: /(^|[^\p{L}])(nous|notre|nos)(?=[^\p{L}]|$)/iu,
+  pt: /(^|[^\p{L}])(nós|nosso|nossa|nossos|nossas)(?=[^\p{L}]|$)/iu,
+}
+
+describe("the person of the copy", () => {
+  it.each(LOCALES)("%s has no first person plural on the home page and in services", (locale) => {
+    for (const [key, text] of Object.entries(messages[locale])) {
+      if (!COPY_SECTIONS.some((section) => key.startsWith(`${section}.`))) continue
+      expect(text, key).not.toMatch(PLURAL[locale])
+    }
+  })
+})
