@@ -5,13 +5,21 @@ summary: "Three heritage buildings, rented by the week, the weekend and for even
 client: "Vine Cliff Vineyards"
 year: 2026
 services:
-  - Software engineering
-  - AI & non-AI automation
+  - software
+  - automation
 stack:
   - Next.js
   - Neon Postgres
   - Vercel
 outcome: "Direct bookings with no commission, no double-bookings, and one screen to run the estate"
+fr:
+  title: "Un domaine qui se réserve tout seul, sans perdre la main"
+  summary: "Trois bâtiments historiques, loués à la semaine, au week-end et pour des événements. Le propriétaire gérait tout par téléphone, e-mail et agenda. Aujourd'hui, les clients réservent en ligne — et le propriétaire décide toujours qui séjourne."
+  outcome: "Des réservations directes sans commission, sans double réservation, et un seul écran pour gérer le domaine"
+pt:
+  title: "Uma propriedade que se reserva sozinha, sem perder o controlo"
+  summary: "Três edifícios históricos, arrendados à semana, ao fim de semana e para eventos. O proprietário geria tudo por telefone, email e calendário. Agora os hóspedes reservam online — e o proprietário continua a decidir quem fica."
+  outcome: "Reservas diretas sem comissões, sem reservas duplicadas, e um só ecrã para gerir a propriedade"
 featured: true
 order: 1
 # INTERNAL NOTES — not published.

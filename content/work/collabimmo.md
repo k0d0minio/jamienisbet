@@ -5,14 +5,22 @@ summary: "A commercial property agency wanted enquiries, not a listings site. Th
 client: "Collabimmo"
 year: 2026
 services:
-  - Landing pages, fully serviced
-  - AI business infrastructure
-  - Software engineering
+  - landingPages
+  - aiInfrastructure
+  - software
 stack:
   - Next.js
   - Claude API
   - Resend
 outcome: "A page built to convert, and WhatsApp conversations turned into tracked leads"
+fr:
+  title: "Là où se font les affaires"
+  summary: "Une agence d'immobilier commercial voulait des demandes, pas un site d'annonces. Elle a eu une page conçue pour convertir — et sa prospection sur WhatsApp est devenue un pipeline qu'elle peut enfin suivre."
+  outcome: "Une page conçue pour convertir, et des conversations WhatsApp devenues des prospects suivis"
+pt:
+  title: "Onde os negócios acontecem"
+  summary: "Uma agência de imobiliário comercial queria contactos, não um site de anúncios. Recebeu uma página feita para converter — e a prospeção por WhatsApp tornou-se um pipeline que finalmente consegue ver."
+  outcome: "Uma página feita para converter, e conversas de WhatsApp transformadas em contactos acompanhados"
 featured: true
 order: 3
 # INTERNAL NOTES — not published.

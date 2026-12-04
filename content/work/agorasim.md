@@ -5,14 +5,22 @@ summary: "A classic-car tour business was being found by too few people and hand
 client: "Agorasim"
 year: 2026
 services:
-  - GEO optimisation
-  - AI business infrastructure
-  - Software engineering
+  - geo
+  - aiInfrastructure
+  - software
 stack:
   - Next.js
   - Neon Postgres
   - Vercel
 outcome: "Found where customers now search, with a booking flow they own end to end"
+fr:
+  title: "Maîtriser la réservation, maîtriser le client"
+  summary: "Une entreprise de circuits en voitures classiques était trouvée par trop peu de monde et cédait une part de chaque réservation à un tiers. Aujourd'hui, elle apparaît dans les réponses des IA et prend ses réservations par un système qui lui appartient."
+  outcome: "Visible là où les clients cherchent aujourd'hui, avec un parcours de réservation qu'elle maîtrise de bout en bout"
+pt:
+  title: "Dono da reserva, dono do cliente"
+  summary: "Uma empresa de passeios em carros clássicos era encontrada por pouca gente e entregava uma parte de cada reserva a terceiros. Agora aparece nas respostas de IA e recebe reservas através de um sistema que é seu."
+  outcome: "Presente onde os clientes procuram hoje, com um processo de reserva que controla do início ao fim"
 featured: true
 order: 2
 # INTERNAL NOTES — not published, remove before making this file public elsewhere.
