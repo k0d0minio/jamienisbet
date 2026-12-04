@@ -45,11 +45,11 @@
       },
       "getFound": {
         "title": "Ajude os clientes a encontrar-me e a escolher-me",
-        "description": "Um site que gera mesmo contactos e que é encontrado pelo Google e pelos assistentes de IA — desenhado, escrito, alojado e mantido atual por uma só pessoa."
+        "description": "Um site que gera contactos e que é encontrado pelo Google e pelos assistentes de IA — desenhado, escrito, alojado e mantido atual por uma só pessoa."
       },
       "custom": {
         "title": "Construa-me algo à medida",
-        "description": "Uma aplicação web ou um sistema construído como deve ser em torno da sua forma de trabalhar — rápido, documentado e seu, com alguém técnico a conduzi-lo até ao lançamento."
+        "description": "Uma aplicação web ou um sistema construído em torno da sua forma de trabalhar — rápido, documentado e seu, com alguém técnico a conduzi-lo até ao lançamento."
       }
     }
   },
@@ -67,8 +67,8 @@
         "description": "Âmbito fixo, preço fixo, três opções à escolha — e a pessoa na chamada é a pessoa que constrói."
       },
       {
-        "title": "Entregar, com regras",
-        "description": "O código, as contas e o repositório são seus — com a sua própria forma de trabalhar lá dentro, para que a sua equipa ou qualquer programador possa continuar."
+        "title": "Entregar, pronto a funcionar",
+        "description": "O código, as contas e o repositório são seus. A forma de trabalhar fica escrita lá dentro, para que a sua equipa ou qualquer programador possa continuar."
       }
     ]
   },
@@ -106,7 +106,7 @@
     "cta": "Iniciar este projeto",
     "items": {
       "geo": {
-        "title": "Otimização GEO",
+        "title": "Otimização para motores generativos (GEO)",
         "description": "Ser encontrado dentro das respostas de IA, não só nos resultados de pesquisa. Estruturo o seu conteúdo e dados para que o ChatGPT, o Gemini e o Perplexity o citem quando os seus clientes perguntam.",
         "example": "Reformulei o conteúdo e o schema de um site SaaS para começar a aparecer nas respostas de IA às suas principais perguntas de compra."
       },
@@ -127,8 +127,8 @@
       },
       "aiConsultancy": {
         "title": "Consultoria de IA",
-        "description": "Uma segunda opinião franca sobre onde a IA encaixa — e onde não encaixa. Encontramos os poucos casos de uso que valem a pena e deixamos de lado o exagero que esgota o orçamento.",
-        "example": "Revi o roteiro de IA de uma startup e reduzi-o às duas funcionalidades que realmente moviam os números."
+        "description": "Uma segunda opinião franca sobre onde a IA encaixa — e onde não encaixa. Encontro os poucos casos de uso que valem a pena e deixo de lado o exagero que esgota o orçamento.",
+        "example": "Revi o roteiro de IA de uma startup e reduzi-o às duas funcionalidades que moviam os números."
       },
       "projectManagement": {
         "title": "Gestão de projetos",
@@ -181,7 +181,7 @@
   "about": {
     "eyebrow": "Sobre",
     "title": "Um engenheiro sénior com quem pode mesmo falar.",
-    "p1": "Sou o Jamie Nisbet, engenheiro de software e consultor de IA sediado em {location}. Passei anos a criar software para a web e agora desenho sistemas de IA pensados para funcionar a longo prazo — bem definidos, documentados e feitos para crescer, e não demonstrações improvisadas que se partem um mês depois.",
+    "p1": "Sou o Jamie Nisbet, engenheiro de software e consultor de IA sediado em {location}. Passei anos a criar software para a web. Agora desenho sistemas de IA feitos para funcionar durante anos — documentados e feitos para crescer, não demonstrações que se partem um mês depois.",
     "p2": "Trabalho como uma pequena estrutura de propósito. Lida com a pessoa que escreve o código, por isso as decisões são rápidas e nada se perde na tradução. Para projetos maiores trago colaboradores de confiança — mantém a agilidade e ganha capacidade. Se algo for má ideia, eu digo-lho."
   },
   "contact": {
@@ -290,6 +290,6 @@
     "backHome": "Voltar ao início"
   },
   "og": {
-    "headline": "Funcionalidades de IA e software que são entregues — e que compensam."
+    "headline": "Recupere o seu tempo. Software que trata da azáfama por si."
   }
 }

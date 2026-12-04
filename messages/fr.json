@@ -45,11 +45,11 @@
       },
       "getFound": {
         "title": "Aidez mes clients à me trouver et à me choisir",
-        "description": "Un site qui génère réellement des demandes et qui est repéré par Google et les assistants IA — conçu, rédigé, hébergé et tenu à jour par une seule personne."
+        "description": "Un site qui génère des demandes et qui est repéré par Google et les assistants IA — conçu, rédigé, hébergé et tenu à jour par une seule personne."
       },
       "custom": {
         "title": "Construisez-moi du sur-mesure",
-        "description": "Une application web ou un système bâti correctement autour de votre façon de travailler — rapide, documenté et à vous, avec quelqu'un de technique qui le mène jusqu'au lancement."
+        "description": "Une application web ou un système bâti autour de votre façon de travailler — rapide, documenté et à vous, avec quelqu'un de technique qui le mène jusqu'au lancement."
       }
     }
   },
@@ -67,8 +67,8 @@
         "description": "Périmètre fixe, prix fixe, trois options au choix — et la personne au téléphone est celle qui construit."
       },
       {
-        "title": "Transmettre, proprement gouverné",
-        "description": "Le code, les comptes et le dépôt vous appartiennent — avec sa propre façon de travailler à l'intérieur, pour que votre équipe ou n'importe quel développeur puisse continuer."
+        "title": "Transmettre, prêt à tourner",
+        "description": "Le code, les comptes et le dépôt vous appartiennent. La façon de travailler y est écrite, pour que votre équipe ou n'importe quel développeur puisse continuer."
       }
     ]
   },
@@ -82,7 +82,7 @@
       },
       {
         "q": "Combien ça coûte ?",
-        "a": "L'essentiel du travail est proposé à prix fixe pour le périmètre, avec trois options pour choisir ce qui convient. Ça commence par un regard gratuit ; pour les systèmes plus grands ou plus enchevêtrés, un court diagnostic payant d'abord — déduit de la construction."
+        "a": "L'essentiel du travail est proposé à prix fixe pour le périmètre, avec trois options pour choisir ce qui convient. Ça commence par un regard gratuit et, pour les systèmes plus grands ou plus enchevêtrés, par un court diagnostic payant — déduit de la construction."
       },
       {
         "q": "Et si je veux des changements plus tard ?",
@@ -106,44 +106,44 @@
     "cta": "Démarrer ce projet",
     "items": {
       "geo": {
-        "title": "Optimisation GEO",
+        "title": "Optimisation pour les moteurs génératifs (GEO)",
         "description": "Être trouvé dans les réponses d'IA, pas seulement dans les résultats de recherche. Je structure votre contenu et vos données pour que ChatGPT, Gemini et Perplexity vous citent quand vos clients posent la question.",
-        "example": "Repris le contenu et le schema d'un site SaaS pour qu'il commence à apparaître dans les réponses d'IA à ses principales questions d'achat."
+        "example": "J'ai repris le contenu et le schema d'un site SaaS pour qu'il commence à apparaître dans les réponses d'IA à ses principales questions d'achat."
       },
       "landingPages": {
         "title": "Landing pages, service complet",
         "description": "Design, rédaction, hébergement et maintenance entre les mêmes mains. Une page rapide et fidèle à votre marque qui convertit — et reste à jour sans que vous ayez à relancer qui que ce soit.",
-        "example": "Conçu, rédigé et j'héberge désormais une page de lancement de produit — un seul interlocuteur pour les ajustements de texte et la disponibilité."
+        "example": "J'ai conçu et rédigé une page de lancement de produit, que j'héberge désormais — un seul interlocuteur pour les ajustements de texte et la disponibilité."
       },
       "automation": {
         "title": "Automatisation avec et sans IA",
         "description": "Confiez le travail répétitif au logiciel. Je connecte vos outils et automatise les étapes fastidieuses — avec de l'IA là où elle a sa place, du code simple là où elle n'en a pas.",
-        "example": "Automatisé la réception et les relances de factures pour une petite société, économisant environ une demi-journée d'administratif par semaine."
+        "example": "J'ai automatisé la réception et les relances de factures pour une petite société, ce qui économise environ une demi-journée d'administratif par semaine."
       },
       "aiInfrastructure": {
         "title": "Infrastructure d'IA pour l'entreprise",
         "description": "La fondation qui rend l'IA utile dans toute votre activité — bases de connaissances, recherche d'informations et la tuyauterie qui ancre les modèles dans vos propres données.",
-        "example": "Construit une base de connaissances privée et une couche de recherche pour qu'un assistant d'équipe réponde à partir de leurs documents au lieu de deviner."
+        "example": "J'ai construit une base de connaissances privée et une couche de recherche pour qu'un assistant d'équipe réponde à partir de leurs documents au lieu de deviner."
       },
       "aiConsultancy": {
         "title": "Conseil en IA",
-        "description": "Un deuxième avis franc sur la place de l'IA — et là où elle n'en a pas. On repère les rares cas d'usage qui en valent la peine et on laisse de côté le battage qui brûle le budget.",
-        "example": "Passé en revue la feuille de route IA d'une startup et réduite aux deux fonctionnalités qui faisaient réellement bouger les chiffres."
+        "description": "Un deuxième avis franc sur la place de l'IA — et là où elle n'en a pas. Je repère les rares cas d'usage qui en valent la peine et je laisse de côté le battage qui brûle le budget.",
+        "example": "J'ai passé en revue la feuille de route IA d'une startup et je l'ai réduite aux deux fonctionnalités qui faisaient bouger les chiffres."
       },
       "projectManagement": {
         "title": "Gestion de projet",
         "description": "Quelqu'un de technique pour garder un projet sur les rails — périmètre, délais et prestataires coordonnés, avec un point d'avancement honnête sur lequel agir.",
-        "example": "Piloté la livraison d'un projet web multi-prestataires, en gardant périmètre et délai alignés jusqu'au lancement."
+        "example": "J'ai piloté la livraison d'un projet web multi-prestataires, en gardant périmètre et délai alignés jusqu'au lancement."
       },
       "software": {
         "title": "Ingénierie logicielle",
         "description": "Applications web et systèmes conçus pour durer : rapides, accessibles, documentés et faciles à faire évoluer. Une architecture propre aujourd'hui, ce sont des évolutions peu coûteuses demain.",
-        "example": "Livré un portail client sur mesure sur une architecture propre et documentée que l'équipe peut étendre elle-même."
+        "example": "J'ai livré un portail client sur mesure sur une architecture propre et documentée que l'équipe peut étendre elle-même."
       },
       "leadGen": {
         "title": "Développement de canaux d'acquisition",
         "description": "Construire les canaux qui amènent du travail — systèmes de recommandation, prospection et l'outillage derrière — pour que la croissance ne repose pas que sur le bouche-à-oreille.",
-        "example": "Mis en place un système de recommandation et de prospection qui a donné à un consultant une source répétable de nouvelles demandes."
+        "example": "J'ai mis en place un système de recommandation et de prospection qui a donné à un consultant une source répétable de nouvelles demandes."
       }
     }
   },
@@ -181,7 +181,7 @@
   "about": {
     "eyebrow": "À propos",
     "title": "Un ingénieur expérimenté que vous pouvez réellement joindre.",
-    "p1": "Je suis Jamie Nisbet, ingénieur logiciel et consultant en IA basé au {location}. J'ai passé des années à créer des logiciels pour le web, et je conçois aujourd'hui des systèmes d'IA pensés pour durer — bien définis, documentés et conçus pour évoluer, et non des démonstrations bricolées qui cassent un mois plus tard.",
+    "p1": "Je suis Jamie Nisbet, ingénieur logiciel et consultant en IA basé au {location}. J'ai passé des années à créer des logiciels pour le web. Je conçois aujourd'hui des systèmes d'IA faits pour tourner pendant des années — documentés et conçus pour évoluer, pas des démonstrations qui cassent un mois plus tard.",
     "p2": "Je travaille en petite structure, et c'est un choix. Vous échangez avec la personne qui écrit le code, les décisions sont donc rapides et rien ne se perd en route. Pour les projets plus importants, je fais appel à des collaborateurs de confiance — vous gardez la réactivité et gagnez en capacité. Si une idée est mauvaise, je vous le dirai."
   },
   "contact": {
@@ -290,6 +290,6 @@
     "backHome": "Retour à l'accueil"
   },
   "og": {
-    "headline": "Des fonctionnalités d'IA et des logiciels qui sont livrés — et qui rapportent."
+    "headline": "Récupérez votre temps. Le logiciel qui gère les corvées à votre place."
   }
 }
