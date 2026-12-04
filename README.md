@@ -41,7 +41,8 @@ jamienisbet/
   [`.env.example`](.env.example).
 - **The admin page** (`/admin`, English only, not indexed) shows the enquiries behind a
   login. It has two roles (`lib/roles.ts`): `admin` reads the enquiries and changes their
-  status; `viewer` only reads them. A session is a random token in an httpOnly cookie; the
+  status; `viewer` only reads them. Next to each status, the page shows the last change:
+  the date and time, and the email of the admin. A session is a random token in an httpOnly cookie; the
   database holds only its hash.
 - **The database** is Postgres, with Drizzle (`drizzle-orm`, `drizzle-kit`). The schema is
   `db/schema.ts`. To change it, change that file, then run `pnpm run db:generate`:

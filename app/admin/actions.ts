@@ -49,7 +49,7 @@ export async function updateStatus(formData: FormData): Promise<void> {
   const id = Number(formData.get("id"))
   const status = formData.get("status")
   if (!Number.isInteger(id) || id < 1 || !isStatus(status)) throw new Error("Bad request.")
-  await setEnquiryStatus(id, status)
+  await setEnquiryStatus(id, status, user.email)
   revalidatePath("/admin")
   revalidatePath(`/admin/enquiries/${id}`)
 }

@@ -4,7 +4,7 @@ import { requireAdminUser } from "@/lib/admin-auth"
 import { listEnquiries } from "@/lib/enquiries"
 
 import { AdminHeader } from "./admin-header"
-import { StatusBadge } from "./status-badge"
+import { StatusBadge, StatusChange } from "./status-badge"
 
 const date = new Intl.DateTimeFormat("en-GB", { dateStyle: "medium", timeStyle: "short", timeZone: "Europe/Lisbon" })
 
@@ -41,7 +41,10 @@ export default async function AdminPage() {
                   <td className="py-2 pr-4">{e.email}</td>
                   <td className="py-2 pr-4">{e.service ?? "General"}</td>
                   <td className="py-2">
-                    <StatusBadge status={e.status} />
+                    <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+                      <StatusBadge status={e.status} />
+                      <StatusChange enquiry={e} />
+                    </div>
                   </td>
                 </tr>
               ))}

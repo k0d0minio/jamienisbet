@@ -8,7 +8,7 @@ import { getEnquiry, STATUSES } from "@/lib/enquiries"
 import { canChangeStatus } from "@/lib/roles"
 
 import { AdminHeader } from "../../admin-header"
-import { StatusBadge } from "../../status-badge"
+import { StatusBadge, StatusChange } from "../../status-badge"
 
 const date = new Intl.DateTimeFormat("en-GB", { dateStyle: "full", timeStyle: "short", timeZone: "Europe/Lisbon" })
 
@@ -29,6 +29,7 @@ export default async function EnquiryPage({ params }: { params: Promise<{ id: st
         <div className="flex flex-wrap items-center gap-3">
           <h1 className="text-2xl font-semibold">{e.name}</h1>
           <StatusBadge status={e.status} />
+          <StatusChange enquiry={e} />
         </div>
         <dl className="grid grid-cols-[max-content_1fr] gap-x-6 gap-y-2 text-sm">
           <dt className="text-muted-foreground">Email</dt>
