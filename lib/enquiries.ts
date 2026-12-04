@@ -1,4 +1,4 @@
-import { desc, eq } from "drizzle-orm"
+import { desc, eq, sql } from "drizzle-orm"
 
 import { enquiries } from "@/db/schema"
 import { hasDatabase, orm } from "@/lib/db"
@@ -22,6 +22,9 @@ export type Enquiry = NewEnquiry & {
   id: number
   status: EnquiryStatus
   createdAt: Date
+  /** The last change of the status. The two are null when the status never changed. */
+  statusChangedAt: Date | null
+  statusChangedBy: string | null
 }
 
 export async function saveEnquiry(e: NewEnquiry): Promise<number> {
@@ -56,11 +59,34 @@ export async function getEnquiry(id: number): Promise<Enquiry | null> {
   return row ?? null
 }
 
-export async function setEnquiryStatus(id: number, status: EnquiryStatus): Promise<boolean> {
+/** Set the status. CHANGED_BY is the email of the admin: when the status is different
+ *  from the status in the database, the row keeps the time and this email. Without
+ *  CHANGED_BY the row keeps no record. True when the enquiry is in the database. */
+export async function setEnquiryStatus(id: number, status: EnquiryStatus, changedBy?: string): Promise<boolean> {
+  const isChange = sql`${enquiries.status} <> ${status}`
   const rows = await orm()
     .update(enquiries)
-    .set({ status })
+    .set({
+      status,
+      ...(changedBy && {
+        statusChangedAt: sql`case when ${isChange} then now() else ${enquiries.statusChangedAt} end`,
+        statusChangedBy: sql`case when ${isChange} then ${changedBy} else ${enquiries.statusChangedBy} end`,
+      }),
+    })
     .where(eq(enquiries.id, id))
     .returning({ id: enquiries.id })
   return rows.length === 1
+}
+
+const changeDate = new Intl.DateTimeFormat("en-GB", {
+  dateStyle: "medium",
+  timeStyle: "short",
+  timeZone: "Europe/Lisbon",
+})
+
+/** The text next to the status on the admin page: the date and time of the last change
+ *  and the email of the admin. Null when the status never changed. */
+export function statusChangeText(e: Pick<Enquiry, "statusChangedAt" | "statusChangedBy">): string | null {
+  if (!e.statusChangedAt || !e.statusChangedBy) return null
+  return `Changed ${changeDate.format(e.statusChangedAt)} by ${e.statusChangedBy}`
 }

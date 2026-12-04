@@ -1,5 +1,5 @@
 import { Badge } from "@/components/ui/badge"
-import type { EnquiryStatus } from "@/lib/enquiries"
+import { statusChangeText, type Enquiry, type EnquiryStatus } from "@/lib/enquiries"
 
 const VARIANT = {
   new: "tint",
@@ -10,4 +10,10 @@ const VARIANT = {
 
 export function StatusBadge({ status }: { status: EnquiryStatus }) {
   return <Badge variant={VARIANT[status]}>{status}</Badge>
+}
+
+/** The last change of the status (JAM-676). Nothing when the status never changed. */
+export function StatusChange({ enquiry }: { enquiry: Pick<Enquiry, "statusChangedAt" | "statusChangedBy"> }) {
+  const text = statusChangeText(enquiry)
+  return text ? <span className="text-xs text-muted-foreground">{text}</span> : null
 }

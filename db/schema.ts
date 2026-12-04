@@ -18,12 +18,21 @@ export const enquiries = pgTable(
     language: text().notNull(),
     status: text({ enum: ["new", "read", "answered", "archived"] }).notNull().default("new"),
     createdAt: createdAt(),
+    // The last change of the status (JAM-676): the time, and the email of the admin. The
+    // email is a copy, not a reference: it stays when the account goes. The two are null
+    // until the first change.
+    statusChangedAt: timestamp("status_changed_at", { withTimezone: true }),
+    statusChangedBy: text("status_changed_by"),
   },
   (t) => [
     check("enquiries_name_check", sql`length(${t.name}) between 1 and 100`),
     check("enquiries_email_check", sql`length(${t.email}) between 3 and 320`),
     check("enquiries_message_check", sql`length(${t.message}) between 1 and 4000`),
     check("enquiries_status_check", sql`${t.status} in ('new', 'read', 'answered', 'archived')`),
+    check(
+      "enquiries_status_change_check",
+      sql`(${t.statusChangedAt} is null) = (${t.statusChangedBy} is null)`
+    ),
     index("enquiries_created_at_idx").on(t.createdAt.desc()),
   ]
 )
