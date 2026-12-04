@@ -94,7 +94,7 @@
       },
       {
         "q": "Em quanto tempo responde?",
-        "a": "No prazo de um ou dois dias — com algumas perguntas ou, se fizer sentido, um caminho a seguir. Sem pressões de venda."
+        "a": "No prazo de dois dias úteis — com algumas perguntas ou, se fizer sentido, um caminho a seguir. Sem pressões de venda."
       }
     ]
   },
@@ -187,7 +187,7 @@
   "contact": {
     "eyebrow": "Contacto",
     "title": "Vamos falar sobre o seu projeto.",
-    "intro": "Diga-me o que está a tentar fazer. Respondo no prazo de um ou dois dias com algumas perguntas ou, se fizer sentido, um caminho a seguir. Sem pressões de venda."
+    "intro": "Diga-me o que está a tentar fazer. Respondo no prazo de dois dias úteis com algumas perguntas ou, se fizer sentido, um caminho a seguir. Sem pressões de venda."
   },
   "form": {
     "name": "Nome",
@@ -210,7 +210,7 @@
       "fixFields": "Corrija os campos assinalados, por favor."
     },
     "status": {
-      "success": "Obrigado — a sua mensagem chegou. Respondo no prazo de um ou dois dias.",
+      "success": "Obrigado — a sua mensagem chegou. Respondo no prazo de dois dias úteis.",
       "successShort": "Obrigado — entrarei em contacto em breve.",
       "sendFailed": "Algo correu mal ao enviar a sua mensagem. Tente novamente ou envie-me um email diretamente."
     }

@@ -94,7 +94,7 @@
       },
       {
         "q": "How soon will you reply?",
-        "a": "Within a day or two — with a few questions or, if it's a fit, a way forward. No hard sell."
+        "a": "Within two working days — with a few questions or, if it's a fit, a way forward. No hard sell."
       }
     ]
   },
@@ -187,7 +187,7 @@
   "contact": {
     "eyebrow": "Contact",
     "title": "Let's talk about your project.",
-    "intro": "Tell me what you're trying to do. I'll reply within a day or two with a few questions or, if it's a fit, a way forward. No hard sell."
+    "intro": "Tell me what you're trying to do. I'll reply within two working days with a few questions or, if it's a fit, a way forward. No hard sell."
   },
   "form": {
     "name": "Name",
@@ -210,7 +210,7 @@
       "fixFields": "Please fix the highlighted fields."
     },
     "status": {
-      "success": "Thanks — your message is in. I'll get back to you within a day or two.",
+      "success": "Thanks — your message is in. I'll get back to you within two working days.",
       "successShort": "Thanks — I'll be in touch soon.",
       "sendFailed": "Something went wrong sending your message. Please try again, or email me directly."
     }

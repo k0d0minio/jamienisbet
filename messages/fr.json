@@ -94,7 +94,7 @@
       },
       {
         "q": "Sous combien de temps répondez-vous ?",
-        "a": "Sous un à deux jours — avec quelques questions ou, si c'est pertinent, une marche à suivre. Sans pression commerciale."
+        "a": "Sous deux jours ouvrés — avec quelques questions ou, si c'est pertinent, une marche à suivre. Sans pression commerciale."
       }
     ]
   },
@@ -187,7 +187,7 @@
   "contact": {
     "eyebrow": "Contact",
     "title": "Parlons de votre projet.",
-    "intro": "Dites-moi ce que vous cherchez à faire. Je réponds sous un à deux jours avec quelques questions ou, si c'est pertinent, une marche à suivre. Sans pression commerciale."
+    "intro": "Dites-moi ce que vous cherchez à faire. Je réponds sous deux jours ouvrés avec quelques questions ou, si c'est pertinent, une marche à suivre. Sans pression commerciale."
   },
   "form": {
     "name": "Nom",
@@ -210,7 +210,7 @@
       "fixFields": "Veuillez corriger les champs signalés."
     },
     "status": {
-      "success": "Merci — votre message est bien arrivé. Je vous recontacte sous un à deux jours.",
+      "success": "Merci — votre message est bien arrivé. Je vous recontacte sous deux jours ouvrés.",
       "successShort": "Merci — je vous recontacte bientôt.",
       "sendFailed": "Une erreur s'est produite lors de l'envoi de votre message. Réessayez ou écrivez-moi directement."
     }
