@@ -1,6 +1,9 @@
 import { createHash, randomBytes } from "node:crypto"
 
-import { db } from "@/lib/db"
+import { and, eq, gt, lt, sql } from "drizzle-orm"
+
+import { adminSessions, adminUsers } from "@/db/schema"
+import { orm } from "@/lib/db"
 import { verifyPassword } from "@/lib/password"
 import { isRole, type Role } from "@/lib/roles"
 
@@ -16,37 +19,44 @@ const DUMMY_HASH =
 
 const hashToken = (token: string) => createHash("sha256").update(token).digest("hex")
 
-function toUser(r: { id: string; email: string; role: string }): AdminUser | null {
-  return isRole(r.role) ? { id: Number(r.id), email: r.email, role: r.role } : null
+const userColumns = { id: adminUsers.id, email: adminUsers.email, role: adminUsers.role }
+
+function toUser(r: { id: number; email: string; role: string }): AdminUser | null {
+  return isRole(r.role) ? { id: r.id, email: r.email, role: r.role } : null
 }
 
 export async function authenticate(email: string, password: string): Promise<AdminUser | null> {
-  const [row] = await db()<{ id: string; email: string; role: string; password_hash: string }[]>`
-    select id, email, role, password_hash from admin_users
-    where email = ${email.trim().toLowerCase()}`
-  const ok = await verifyPassword(password, row?.password_hash ?? DUMMY_HASH)
+  const [row] = await orm()
+    .select({ ...userColumns, passwordHash: adminUsers.passwordHash })
+    .from(adminUsers)
+    .where(eq(adminUsers.email, email.trim().toLowerCase()))
+  const ok = await verifyPassword(password, row?.passwordHash ?? DUMMY_HASH)
   return ok && row ? toUser(row) : null
 }
 
 /** Make a session. Returns the token for the cookie. */
 export async function createSession(userId: number): Promise<string> {
   const token = randomBytes(32).toString("base64url")
-  const sql = db()
-  await sql`delete from admin_sessions where expires_at < now()`
-  await sql`
-    insert into admin_sessions (token_hash, user_id, expires_at)
-    values (${hashToken(token)}, ${userId}, now() + make_interval(days => ${SESSION_DAYS}))`
+  await orm().delete(adminSessions).where(lt(adminSessions.expiresAt, sql`now()`))
+  await orm()
+    .insert(adminSessions)
+    .values({
+      tokenHash: hashToken(token),
+      userId,
+      expiresAt: sql`now() + interval '${sql.raw(String(SESSION_DAYS))} days'`,
+    })
   return token
 }
 
 export async function findSessionUser(token: string): Promise<AdminUser | null> {
-  const [row] = await db()<{ id: string; email: string; role: string }[]>`
-    select u.id, u.email, u.role from admin_sessions s
-    join admin_users u on u.id = s.user_id
-    where s.token_hash = ${hashToken(token)} and s.expires_at > now()`
+  const [row] = await orm()
+    .select(userColumns)
+    .from(adminSessions)
+    .innerJoin(adminUsers, eq(adminUsers.id, adminSessions.userId))
+    .where(and(eq(adminSessions.tokenHash, hashToken(token)), gt(adminSessions.expiresAt, sql`now()`)))
   return row ? toUser(row) : null
 }
 
 export async function deleteSession(token: string): Promise<void> {
-  await db()`delete from admin_sessions where token_hash = ${hashToken(token)}`
+  await orm().delete(adminSessions).where(eq(adminSessions.tokenHash, hashToken(token)))
 }

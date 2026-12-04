@@ -20,7 +20,7 @@ jamienisbet/
 ├── i18n/ · messages/    next-intl routing (en/fr/pt) and the message catalogs
 ├── lib/                 site config, the content loader, the contact schema, the database,
 │                        the enquiries, the admin login, cn()
-├── db/migrations/       the Postgres schema, one SQL file for each change
+├── db/                  schema.ts (the Drizzle schema) and migrations/ (the SQL from drizzle-kit)
 ├── scripts/             db:migrate, db:seed, check:migrations (run with Node 24)
 ├── tests/               vitest; the database tests need DATABASE_URL
 ├── emails/              the Resend template behind the contact form notification
@@ -43,11 +43,14 @@ jamienisbet/
   login. It has two roles (`lib/roles.ts`): `admin` reads the enquiries and changes their
   status; `viewer` only reads them. A session is a random token in an httpOnly cookie; the
   database holds only its hash.
-- **The database** is Postgres. The schema is in `db/migrations/`, one SQL file for each
-  change. A file on `main` never changes: add a new file (`pnpm run check:migrations`
-  enforces this in CI). `pnpm run db:migrate` applies the new files. `pnpm run db:seed`
-  makes one account for each role from `TESTER_<ROLE>_EMAIL` and `TESTER_<ROLE>_PASSWORD`,
-  and refuses a production database.
+- **The database** is Postgres, with Drizzle (`drizzle-orm`, `drizzle-kit`). The schema is
+  `db/schema.ts`. To change it, change that file, then run `pnpm run db:generate`:
+  drizzle-kit writes a new SQL file in `db/migrations/`. A migration on `main` never
+  changes (`pnpm run check:migrations` enforces this in CI). `pnpm run db:migrate` applies
+  the new migrations. The build script applies them first on a preview and on UAT, and
+  never on production: the release migrates production. `pnpm run db:seed` makes one
+  account for each role from `TESTER_<ROLE>_EMAIL` and `TESTER_<ROLE>_PASSWORD`, and
+  refuses a production database.
 - **Tickets** for this repo are in Linear, team JAM, project jamienisbet.
 - **CI** (`.github/workflows/ci.yml`) scans for secrets, lints the workflows, and runs lint,
   typecheck and test (and the migrations from zero, when the repo has them). CI is the

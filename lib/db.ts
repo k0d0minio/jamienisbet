@@ -1,14 +1,17 @@
+import { drizzle, type PostgresJsDatabase } from "drizzle-orm/postgres-js"
 import postgres from "postgres"
 
 // One Postgres client for each server process. The Neon pooler runs in transaction
 // mode, so the client sends no prepared statements.
 // This file has no relative import: the scripts in scripts/ also run it with Node.
 let client: postgres.Sql | undefined
+let database: PostgresJsDatabase | undefined
 
 export function hasDatabase(): boolean {
   return Boolean(process.env.DATABASE_URL)
 }
 
+/** The postgres.js client (the scripts and the tests). The app code uses orm(). */
 export function db(): postgres.Sql {
   if (!client) {
     const url = process.env.DATABASE_URL
@@ -18,8 +21,15 @@ export function db(): postgres.Sql {
   return client
 }
 
+/** Drizzle on the same client. The tables are in db/schema.ts. */
+export function orm(): PostgresJsDatabase {
+  if (!database) database = drizzle(db())
+  return database
+}
+
 /** Close the client (the scripts and the tests). */
 export async function closeDb(): Promise<void> {
+  database = undefined
   if (client) {
     const c = client
     client = undefined

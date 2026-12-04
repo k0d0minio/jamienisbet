@@ -1,5 +1,8 @@
+import { sql as raw } from "drizzle-orm"
+import { drizzle } from "drizzle-orm/postgres-js"
 import type postgres from "postgres"
 
+import { adminUsers } from "../db/schema.ts"
 import { hashPassword } from "./password.ts"
 import { ROLES, type Role } from "./roles.ts"
 
@@ -43,11 +46,16 @@ export function testerAccounts(env: Env): TesterAccount[] {
 
 /** Make or update each account. Returns the number of accounts. */
 export async function seedTesters(sql: postgres.Sql, accounts: TesterAccount[]): Promise<number> {
+  const orm = drizzle(sql)
   for (const a of accounts) {
     const hash = await hashPassword(a.password)
-    await sql`
-      insert into admin_users (email, password_hash, role) values (${a.email}, ${hash}, ${a.role})
-      on conflict (email) do update set password_hash = excluded.password_hash, role = excluded.role`
+    await orm
+      .insert(adminUsers)
+      .values({ email: a.email, passwordHash: hash, role: a.role })
+      .onConflictDoUpdate({
+        target: adminUsers.email,
+        set: { passwordHash: raw`excluded.password_hash`, role: raw`excluded.role` },
+      })
   }
   return accounts.length
 }

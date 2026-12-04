@@ -1,4 +1,7 @@
-import { db, hasDatabase } from "@/lib/db"
+import { desc, eq } from "drizzle-orm"
+
+import { enquiries } from "@/db/schema"
+import { hasDatabase, orm } from "@/lib/db"
 
 export const STATUSES = ["new", "read", "answered", "archived"] as const
 export type EnquiryStatus = (typeof STATUSES)[number]
@@ -21,34 +24,12 @@ export type Enquiry = NewEnquiry & {
   createdAt: Date
 }
 
-type Row = {
-  id: string
-  name: string
-  email: string
-  message: string
-  service: string | null
-  language: string
-  status: EnquiryStatus
-  created_at: Date
-}
-
-const toEnquiry = (r: Row): Enquiry => ({
-  id: Number(r.id),
-  name: r.name,
-  email: r.email,
-  message: r.message,
-  service: r.service,
-  language: r.language,
-  status: r.status,
-  createdAt: r.created_at,
-})
-
 export async function saveEnquiry(e: NewEnquiry): Promise<number> {
-  const [row] = await db()<{ id: string }[]>`
-    insert into enquiries (name, email, message, service, language)
-    values (${e.name}, ${e.email}, ${e.message}, ${e.service}, ${e.language})
-    returning id`
-  return Number(row.id)
+  const [row] = await orm()
+    .insert(enquiries)
+    .values({ name: e.name, email: e.email, message: e.message, service: e.service, language: e.language })
+    .returning({ id: enquiries.id })
+  return row.id
 }
 
 /** For the contact form: never throws. True when the enquiry is in the database. */
@@ -67,20 +48,19 @@ export async function storeEnquiry(e: NewEnquiry): Promise<boolean> {
 }
 
 export async function listEnquiries(limit = 200): Promise<Enquiry[]> {
-  const rows = await db()<Row[]>`
-    select id, name, email, message, service, language, status, created_at
-    from enquiries order by created_at desc, id desc limit ${limit}`
-  return rows.map(toEnquiry)
+  return orm().select().from(enquiries).orderBy(desc(enquiries.createdAt), desc(enquiries.id)).limit(limit)
 }
 
 export async function getEnquiry(id: number): Promise<Enquiry | null> {
-  const [row] = await db()<Row[]>`
-    select id, name, email, message, service, language, status, created_at
-    from enquiries where id = ${id}`
-  return row ? toEnquiry(row) : null
+  const [row] = await orm().select().from(enquiries).where(eq(enquiries.id, id))
+  return row ?? null
 }
 
 export async function setEnquiryStatus(id: number, status: EnquiryStatus): Promise<boolean> {
-  const rows = await db()`update enquiries set status = ${status} where id = ${id} returning id`
+  const rows = await orm()
+    .update(enquiries)
+    .set({ status })
+    .where(eq(enquiries.id, id))
+    .returning({ id: enquiries.id })
   return rows.length === 1
 }
