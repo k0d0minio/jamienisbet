@@ -4,7 +4,7 @@ import { routing } from "@/i18n/routing"
 export default createMiddleware(routing)
 
 export const config = {
-  // Skip Next internals, static files, and API routes (must NOT be
+  // Skip Next internals, static files, API routes and the admin page (must NOT be
   // locale-prefixed).
-  matcher: "/((?!api|_next|_vercel|.*\\..*).*)",
+  matcher: "/((?!api|admin|_next|_vercel|.*\\..*).*)",
 }

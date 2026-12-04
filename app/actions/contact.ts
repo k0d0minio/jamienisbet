@@ -9,6 +9,7 @@ import {
   type ContactMessages,
   type ContactState,
 } from "@/lib/contact-schema"
+import { storeEnquiry } from "@/lib/enquiries"
 import { isServiceId } from "@/lib/services"
 
 // Hardcoded for now — only the API key comes from the environment. We can move
@@ -102,15 +103,21 @@ export async function submitContact(
     serviceLabel = tServices(`items.${serviceId}.title`)
   }
 
-  // The desk's pool is the lead's one home — post it first. If this fails we
-  // don't lose the enquiry: we fall through to the email notification below,
-  // and only then treat a failed email as fatal. The service stays in the mail.
-  const persisted = await postToPool({
+  // The enquiry goes to the database of this site (the admin page reads it) and to
+  // the desk's pool. Neither call throws. If both fail, the email below is the last
+  // copy, and only then is a failed email fatal. The service stays in the mail.
+  const language = await getLocale()
+  const lead = {
     name: parsed.data.name,
     email: parsed.data.email,
     message: parsed.data.message,
-    language: await getLocale(),
-  })
+    language,
+  }
+  const [stored, pooled] = await Promise.all([
+    storeEnquiry({ ...lead, service: isServiceId(serviceId) ? serviceId : null }),
+    postToPool(lead),
+  ])
+  const persisted = stored || pooled
 
   if (!process.env.RESEND_API_KEY || !CONTACT_NOTIFICATION_TEMPLATE_ID) {
     // No key/template configured — log so nothing is lost while testing locally.
@@ -142,7 +149,7 @@ export async function submitContact(
 
   if (error) {
     console.error("[contact] Resend send failed:", error)
-    // The lead is safe in the pool — the email is only a notification, so a
+    // The lead is safe in the database or the pool — the email is only a notification, so a
     // send failure is non-fatal. Only surface an error if nothing was persisted.
     if (!persisted) {
       return {

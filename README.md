@@ -12,12 +12,17 @@ jamienisbet/
 ├── README.md            you are here
 ├── BRAND.md             the brand guide: voice, visual foundations, iconography
 │
-├── app/                 Next.js App Router: home, /work, /work/[slug], /tech, the contact action
+├── app/                 Next.js App Router: home, /work, /work/[slug], /tech, the contact action,
+│                        /admin (the enquiries, behind a login)
 ├── components/          the site's sections, plus the design system:
 │                        ui/ (shadcn primitives) · brand/ (logo, eyebrow) · motion/ · shell/ (chrome)
 ├── content/work/        case studies as markdown + YAML front-matter
 ├── i18n/ · messages/    next-intl routing (en/fr/pt) and the message catalogs
-├── lib/                 site config, the content loader, the contact schema, cn()
+├── lib/                 site config, the content loader, the contact schema, the database,
+│                        the enquiries, the admin login, cn()
+├── db/                  schema.ts (the Drizzle schema) and migrations/ (the SQL from drizzle-kit)
+├── scripts/             db:migrate, db:seed, check:migrations (run with Node 24)
+├── tests/               vitest; the database tests need DATABASE_URL
 ├── emails/              the Resend template behind the contact form notification
 │
 ├── tokens/              the brand tokens, one CSS file per concern: the brand source of truth
@@ -30,9 +35,22 @@ jamienisbet/
 
 - **Run it:** `pnpm install`, then `pnpm dev` (http://localhost:3000).
 - **The contact form** (`app/actions/contact.ts`) validates each enquiry with
-  `lib/contact-schema.ts`. It posts the lead to the desk's pool API and mails Jamie through
-  Resend. The desk (`legible-consulting/house`) holds the business state. This repo holds
-  none. The variables the form needs are in [`.env.example`](.env.example).
+  `lib/contact-schema.ts`. It stores the enquiry in Postgres, posts the lead to the desk's
+  pool API and mails Jamie through Resend. The desk (`legible-consulting/house`) holds the
+  rest of the business state. The variables the form needs are in
+  [`.env.example`](.env.example).
+- **The admin page** (`/admin`, English only, not indexed) shows the enquiries behind a
+  login. It has two roles (`lib/roles.ts`): `admin` reads the enquiries and changes their
+  status; `viewer` only reads them. A session is a random token in an httpOnly cookie; the
+  database holds only its hash.
+- **The database** is Postgres, with Drizzle (`drizzle-orm`, `drizzle-kit`). The schema is
+  `db/schema.ts`. To change it, change that file, then run `pnpm run db:generate`:
+  drizzle-kit writes a new SQL file in `db/migrations/`. A migration on `main` never
+  changes (`pnpm run check:migrations` enforces this in CI). `pnpm run db:migrate` applies
+  the new migrations. The build script applies them first on a preview and on UAT, and
+  never on production: the release migrates production. `pnpm run db:seed` makes one
+  account for each role from `TESTER_<ROLE>_EMAIL` and `TESTER_<ROLE>_PASSWORD`, and
+  refuses a production database.
 - **Tickets** for this repo are in Linear, team JAM, project jamienisbet.
 - **CI** (`.github/workflows/ci.yml`) scans for secrets, lints the workflows, and runs lint,
   typecheck and test (and the migrations from zero, when the repo has them). CI is the
