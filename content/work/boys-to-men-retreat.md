@@ -5,13 +5,21 @@ summary: "A retreat in Ericeira draws families from across Europe — parents de
 client: "Boys To Men Retreat"
 year: 2026
 services:
-  - Landing pages, fully serviced
-  - Software engineering
+  - landingPages
+  - software
 stack:
   - Next.js
   - Resend
   - Vercel
 outcome: "Five languages, built for phones, and an application parents complete"
+fr:
+  title: "Confier son fils à quelqu'un, dans sa propre langue"
+  summary: "Une retraite à Ericeira attire des familles de toute l'Europe — des parents qui décident sur leur téléphone, dans une langue qui n'est pas l'anglais. Aujourd'hui, le site leur parle là où ils sont, et la candidature va jusqu'au bout."
+  outcome: "Cinq langues, pensé pour le mobile, et une candidature que les parents terminent"
+pt:
+  title: "Confiar o seu filho a alguém, na sua própria língua"
+  summary: "Um retiro na Ericeira atrai famílias de toda a Europa — pais que decidem ao telemóvel, numa língua que não é o inglês. Agora o site vai ao encontro deles, e a candidatura chega ao fim."
+  outcome: "Cinco línguas, feito para telemóvel, e uma candidatura que os pais concluem"
 featured: true
 order: 4
 # INTERNAL NOTES — not published.

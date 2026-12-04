@@ -40,7 +40,7 @@ export default async function WorkPage({
   setRequestLocale(locale)
   const t = await getTranslations("work")
   const tPosts = await getTranslations("posts")
-  const studies = getCaseStudies()
+  const studies = getCaseStudies(locale as Locale)
   const posts = getPosts()
   const lang = localeHtmlLang[locale as Locale]
 

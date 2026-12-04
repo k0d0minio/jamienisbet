@@ -1,4 +1,4 @@
-import { getTranslations } from "next-intl/server"
+import { getLocale, getTranslations } from "next-intl/server"
 import { Button } from "@/components/ui/button"
 import { ArrowRight } from "lucide-react"
 
@@ -6,10 +6,11 @@ import { Link } from "@/i18n/navigation"
 import { Container, Section, SectionHeading } from "@/components/shell/section"
 import { CaseStudyCard } from "@/components/case-study-card"
 import { getFeaturedCaseStudies } from "@/lib/work"
+import type { Locale } from "@/i18n/routing"
 
 export async function SelectedWork() {
   const t = await getTranslations("selectedWork")
-  const studies = getFeaturedCaseStudies()
+  const studies = getFeaturedCaseStudies((await getLocale()) as Locale)
 
   return (
     <Section id="work" className="border-b border-border">

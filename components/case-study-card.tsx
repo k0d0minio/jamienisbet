@@ -1,3 +1,5 @@
+import { useTranslations } from "next-intl"
+
 import { Link } from "@/i18n/navigation"
 import { Badge } from "@/components/ui/badge"
 import {
@@ -13,6 +15,7 @@ import { ArrowUpRight } from "lucide-react"
 import type { CaseStudy } from "@/lib/work"
 
 export function CaseStudyCard({ study }: { study: CaseStudy }) {
+  const tServices = useTranslations("services.items")
   return (
     <Card className="group relative gap-4 transition-shadow hover:shadow-md">
       <CardHeader>
@@ -35,7 +38,7 @@ export function CaseStudyCard({ study }: { study: CaseStudy }) {
         <div className="flex flex-wrap gap-1.5">
           {study.services.slice(0, 3).map((service) => (
             <Badge key={service} variant="secondary">
-              {service}
+              {tServices(`${service}.title`)}
             </Badge>
           ))}
         </div>

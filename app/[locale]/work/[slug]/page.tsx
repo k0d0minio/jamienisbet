@@ -10,7 +10,7 @@ import { Link } from "@/i18n/navigation"
 import { Container } from "@/components/shell/section"
 import { Markdown } from "@/components/markdown"
 import { getCaseStudy, getCaseStudySlugs } from "@/lib/work"
-import { routing } from "@/i18n/routing"
+import { routing, type Locale } from "@/i18n/routing"
 
 type Params = { params: Promise<{ locale: string; slug: string }> }
 
@@ -21,8 +21,8 @@ export function generateStaticParams() {
 }
 
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
-  const { slug } = await params
-  const study = getCaseStudy(slug)
+  const { locale, slug } = await params
+  const study = getCaseStudy(slug, locale as Locale)
   if (!study) return {}
   return { title: study.title, description: study.summary }
 }
@@ -31,7 +31,8 @@ export default async function CaseStudyPage({ params }: Params) {
   const { locale, slug } = await params
   setRequestLocale(locale)
   const t = await getTranslations("caseStudy")
-  const study = getCaseStudy(slug)
+  const tServices = await getTranslations("services.items")
+  const study = getCaseStudy(slug, locale as Locale)
   if (!study) notFound()
 
   return (
@@ -63,7 +64,9 @@ export default async function CaseStudyPage({ params }: Params) {
 
         <dl className="grid gap-6 border-y border-border py-6 sm:grid-cols-3">
           <Meta label={t("services")}>
-            <BadgeRow items={study.services} emptyLabel={t("empty")} />
+            <BadgeRow
+              items={study.services.map((id) => tServices(`${id}.title`))}
+              emptyLabel={t("empty")} />
           </Meta>
           <Meta label={t("stack")}>
             <BadgeRow items={study.stack} emptyLabel={t("empty")} />
