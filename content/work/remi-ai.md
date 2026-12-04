@@ -57,7 +57,7 @@ seams, so a change of vendor is one file, not a rewrite.
 **Built to the founder's spec.** The founder wrote the user stories. Each story
 becomes one piece of work, tested by the client before it goes further.
 
-## What it means for them
+## What it is for
 
-A method that lived in consultations becomes a product that patients use every
-day, and that other practitioners can adopt.
+A method that lived in consultations becomes a product that a patient can follow
+every day, and that other practitioners can adopt.

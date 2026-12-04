@@ -1,7 +1,7 @@
 ---
 slug: berceo
 title: "A night's sleep, from someone you can trust"
-summary: "New parents in Belgium need help through the night, and need to trust whoever comes. Berceo is the marketplace that brings them together — with every professional checked by the founders before a family sees them."
+summary: "New parents in Belgium need help through the night, and need to trust whoever comes. Berceo is the marketplace built to bring them together — and no professional is shown to a family until the founders have checked her file."
 client: "Berceo"
 year: 2026
 services:
@@ -15,11 +15,11 @@ stack:
 outcome: "One platform for families, professionals and founders — from the first request to the rating after the night"
 fr:
   title: "Une nuit de sommeil, grâce à quelqu'un de confiance"
-  summary: "En Belgique, les jeunes parents ont besoin d'aide pendant la nuit, et de faire confiance à la personne qui vient. Berceo est la plateforme qui les met en relation — chaque professionnelle vérifiée par les fondatrices avant qu'une famille ne la voie."
+  summary: "En Belgique, les jeunes parents ont besoin d'aide pendant la nuit, et de faire confiance à la personne qui vient. Berceo est la plateforme conçue pour les mettre en relation — et aucune professionnelle n'est montrée à une famille avant que les fondatrices aient vérifié son dossier."
   outcome: "Une seule plateforme pour les familles, les professionnelles et les fondatrices — de la première demande à l'avis après la nuit"
 pt:
   title: "Uma noite de sono, graças a alguém de confiança"
-  summary: "Na Bélgica, os pais recém-chegados precisam de ajuda durante a noite, e de confiar em quem vem. A Berceo é a plataforma que os junta — cada profissional verificada pelas fundadoras antes de uma família a ver."
+  summary: "Na Bélgica, os pais recém-chegados precisam de ajuda durante a noite, e de confiar em quem vem. A Berceo é a plataforma feita para os juntar — e nenhuma profissional é mostrada a uma família antes de as fundadoras verificarem o seu processo."
   outcome: "Uma só plataforma para famílias, profissionais e fundadoras — do primeiro pedido à avaliação depois da noite"
 featured: false
 order: 5
@@ -65,8 +65,8 @@ that each plan gives kept in step automatically.
 and a journal of each admin act — so two founders can run the platform without a
 developer.
 
-## What it means for them
+## What it is for
 
-The founders decide who families can trust, and the platform enforces that
-decision everywhere. The rest — requests, bookings, messages, reminders and
-ratings — runs without a phone call.
+The founders decide who families can trust, and the platform applies that
+decision on every page. Requests, bookings, messages, reminders and ratings are
+handled by the platform, so the founders can spend their time on the checks.
