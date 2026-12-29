@@ -34,15 +34,15 @@ export function CaseStudyCard({ study }: { study: CaseStudy }) {
         {study.summary}
       </CardContent>
 
-      <CardFooter className="flex-wrap items-center justify-between gap-3">
-        <div className="flex flex-wrap gap-1.5">
+      <CardFooter className="items-end justify-between gap-3">
+        <div className="flex min-w-0 flex-wrap gap-1.5">
           {study.services.slice(0, 3).map((service) => (
             <Badge key={service} variant="secondary">
               {tServices(`${service}.title`)}
             </Badge>
           ))}
         </div>
-        <ArrowUpRight className="size-4 text-muted-foreground transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-primary" />
+        <ArrowUpRight className="size-4 shrink-0 text-muted-foreground transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-primary" />
       </CardFooter>
     </Card>
   )

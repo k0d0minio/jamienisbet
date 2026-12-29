@@ -39,7 +39,7 @@ export async function logout(): Promise<void> {
   const token = jar.get(SESSION_COOKIE)?.value
   if (token) await deleteSession(token)
   jar.delete({ name: SESSION_COOKIE, path: cookieOptions.path })
-  redirect("/admin/login")
+  redirect("/admin/login?loggedOut=1")
 }
 
 export async function updateStatus(formData: FormData): Promise<void> {

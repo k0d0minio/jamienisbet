@@ -4,7 +4,7 @@ import { notFound } from "next/navigation"
 import { updateStatus } from "@/app/admin/actions"
 import { Button } from "@/components/ui/button"
 import { requireAdminUser } from "@/lib/admin-auth"
-import { getEnquiry, STATUSES } from "@/lib/enquiries"
+import { getEnquiry, STATUS_LABELS, STATUSES } from "@/lib/enquiries"
 import { canChangeStatus } from "@/lib/roles"
 
 import { AdminHeader } from "../../admin-header"
@@ -62,7 +62,7 @@ export default async function EnquiryPage({ params }: { params: Promise<{ id: st
             >
               {STATUSES.map((s) => (
                 <option key={s} value={s}>
-                  {s}
+                  {STATUS_LABELS[s]}
                 </option>
               ))}
             </select>

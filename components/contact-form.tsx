@@ -84,7 +84,7 @@ export function ContactForm() {
           <input type="hidden" name="service" value={service} />
           <div className="flex items-start justify-between gap-3 rounded-md border border-primary/30 bg-primary-soft px-4 py-3">
             <div className="flex flex-col gap-0.5">
-              <span className="text-xs font-medium tracking-wide text-foreground uppercase">
+              <span className="text-xs font-medium text-foreground">
                 {t("serviceLabel")}
               </span>
               <span className="text-sm font-medium text-foreground">
@@ -94,7 +94,7 @@ export function ContactForm() {
             <button
               type="button"
               onClick={() => setCleared(true)}
-              className="inline-flex items-center gap-1 text-xs text-foreground underline-offset-4 transition-colors hover:underline"
+              className="inline-flex min-h-6 items-center gap-1 text-xs text-foreground underline-offset-4 transition-colors hover:underline"
             >
               <X className="size-3.5" />
               {t("serviceClear")}
@@ -113,6 +113,7 @@ export function ContactForm() {
           autoComplete="name"
           maxLength={100}
           required
+          className="max-sm:h-11 pointer-coarse:h-11"
           onInput={() => clearError("name")}
           defaultValue={state.values?.name}
           aria-invalid={Boolean(errors.name)}
@@ -133,6 +134,7 @@ export function ContactForm() {
           type="email"
           autoComplete="email"
           required
+          className="max-sm:h-11 pointer-coarse:h-11"
           onInput={() => clearError("email")}
           defaultValue={state.values?.email}
           aria-invalid={Boolean(errors.email)}
@@ -152,6 +154,7 @@ export function ContactForm() {
           name="message"
           rows={5}
           required
+          className="max-sm:min-h-11 pointer-coarse:min-h-11"
           onInput={() => clearError("message")}
           placeholder={t("messagePlaceholder")}
           defaultValue={state.values?.message}
@@ -174,7 +177,7 @@ export function ContactForm() {
       </div>
 
       <div className="flex flex-wrap items-center gap-4">
-        <Button type="submit" disabled={pending} className="w-fit">
+        <Button type="submit" disabled={pending} className="w-fit max-sm:h-11 pointer-coarse:h-11">
           {pending ? <LoaderCircle className="animate-spin" /> : <Send />}
           {pending ? t("sending") : t("send")}
         </Button>

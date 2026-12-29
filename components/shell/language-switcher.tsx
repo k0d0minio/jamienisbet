@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button"
 
 import { cn } from "@/lib/utils"
 import { usePathname, useRouter } from "@/i18n/navigation"
-import { routing, localeShort, type Locale } from "@/i18n/routing"
+import { routing, localeNames, localeShort, type Locale } from "@/i18n/routing"
 
 // Compact EN · PT · FR switcher. Swaps only the locale segment of the current
 // URL, preserving the path and query — no cookie writes, the choice rides the URL.
@@ -36,6 +36,8 @@ export function LanguageSwitcher() {
           size="sm"
           variant="ghost"
           aria-pressed={code === active}
+          aria-label={localeNames[code]}
+          lang={code}
           className={cn(
             "h-7 px-2 text-xs font-medium",
             code === active &&

@@ -16,13 +16,15 @@
     "home": "{name} — início",
     "startProject": "Iniciar um projeto",
     "openMenu": "Abrir menu",
-    "closeMenu": "Fechar menu"
+    "closeMenu": "Fechar menu",
+    "navLabel": "Principal"
   },
   "footer": {
     "tagline": "IA e software que lhe tiram a parte administrativa de cima — feitos para durar, a partir de {location}.",
     "getInTouch": "Entrar em contacto",
     "techTeams": "Para equipas técnicas",
-    "copyright": "© {year} {name}. Todos os direitos reservados."
+    "copyright": "© {year} {name}. Todos os direitos reservados.",
+    "navLabel": "Rodapé"
   },
   "hero": {
     "title": "Recupere o seu tempo. Eu construo o software que trata da azáfama por si.",
@@ -292,9 +294,14 @@
     "eyebrow": "Não encontrado",
     "title": "Esta página perdeu-se.",
     "body": "O link pode estar desatualizado ou mal escrito. Vamos pô-lo de volta no caminho.",
-    "backHome": "Voltar ao início"
+    "backHome": "Voltar ao início",
+    "workLink": "Ver o trabalho"
   },
   "og": {
     "headline": "Recupere o seu tempo. Software que trata da azáfama por si."
+  },
+  "admin": {
+    "loginTitle": "Entrar em Enquiries",
+    "loggedOut": "Terminou a sessão."
   }
 }

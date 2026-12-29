@@ -58,7 +58,7 @@ export function SiteFooter({
           <Eyebrow>{contactHeading}</Eyebrow>
           <a
             href={`mailto:${email}`}
-            className="inline-flex items-center gap-2 text-sm transition-colors hover:text-primary"
+            className="inline-flex items-center gap-2 text-sm transition-colors hover:text-primary max-sm:min-h-11 pointer-coarse:min-h-11"
           >
             <Mail className="size-4 text-muted-foreground" />
             {email}

@@ -64,7 +64,9 @@ export function SectionHeading({
         {title}
       </h2>
       {intro && (
-        <p className="text-lg text-pretty text-muted-foreground">{intro}</p>
+        <p className="max-w-[var(--layout-sm)] text-lg text-pretty text-muted-foreground">
+          {intro}
+        </p>
       )}
     </div>
   )

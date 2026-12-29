@@ -8,11 +8,20 @@ import { LogoFull } from "@/components/brand/logo"
 import { LogoLockup } from "@/components/motion/logo-lockup"
 import { ArrowRight, Menu, X } from "lucide-react"
 
-import { Link } from "@/i18n/navigation"
+import { Link, usePathname } from "@/i18n/navigation"
 import { ThemeToggle } from "./theme-toggle"
 import { LanguageSwitcher } from "./language-switcher"
 
 export type SiteNavItem = { href: string; label: string }
+
+// An item marks the current section when its path (the part before any #) is
+// the page or a page above it: /work is current on /work and /work/remi-ai.
+// Anchors on the home page ("/#about") never are.
+function isCurrent(href: string, pathname: string) {
+  const target = href.split("#")[0]
+  if (target === "" || target === "/") return false
+  return pathname === target || pathname.startsWith(`${target}/`)
+}
 
 // Shared sticky header for the marketing sites: the full logo, desktop nav,
 // language + theme controls, a CTA, and a mobile burger menu. Each site's own
@@ -30,15 +39,18 @@ export function SiteHeader({
   nav,
   cta,
   menuLabels,
+  navLabel,
 }: {
   siteName: string
   homeAriaLabel: string
   nav: SiteNavItem[]
   cta: { href: string; label: string }
   menuLabels: { open: string; close: string }
+  navLabel: string
 }) {
   const [open, setOpen] = React.useState(false)
   const { resolvedTheme } = useTheme()
+  const pathname = usePathname()
 
   return (
     <header className="sticky top-0 z-50 border-b border-border bg-background/80 backdrop-blur-md">
@@ -54,9 +66,16 @@ export function SiteHeader({
           </LogoLockup>
         </Link>
 
-        <nav className="hidden items-center gap-1 md:flex">
+        <nav aria-label={navLabel} className="hidden items-center gap-1 md:flex">
           {nav.map((item) => (
-            <Button key={item.href} asChild variant="ghost" size="sm">
+            <Button
+              key={item.href}
+              asChild
+              variant="ghost"
+              size="sm"
+              aria-current={isCurrent(item.href, pathname) ? "page" : undefined}
+              className="aria-[current=page]:bg-accent aria-[current=page]:text-accent-foreground"
+            >
               <Link href={item.href}>{item.label}</Link>
             </Button>
           ))}
@@ -83,14 +102,15 @@ export function SiteHeader({
       </div>
 
       {open && (
-        <nav className="border-t border-border md:hidden">
+        <nav aria-label={navLabel} className="border-t border-border md:hidden">
           <div className="mx-auto flex max-w-[var(--layout-xl)] flex-col gap-1 px-5 py-3 sm:px-8">
             {nav.map((item) => (
               <Button
                 key={item.href}
                 asChild
                 variant="ghost"
-                className="justify-start"
+                aria-current={isCurrent(item.href, pathname) ? "page" : undefined}
+                className="justify-start aria-[current=page]:bg-accent aria-[current=page]:text-accent-foreground"
                 onClick={() => setOpen(false)}
               >
                 <Link href={item.href}>{item.label}</Link>

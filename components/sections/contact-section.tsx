@@ -37,7 +37,7 @@ export async function ContactSection() {
 
         </div>
 
-        <div className="rounded-lg border border-border bg-card p-6 sm:p-8">
+        <div className="rounded-lg border border-border bg-card p-6 sm:p-8 lg:self-start">
           <ContactForm />
         </div>
       </Container>

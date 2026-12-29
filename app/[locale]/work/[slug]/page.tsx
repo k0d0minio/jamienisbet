@@ -48,7 +48,7 @@ export default async function CaseStudyPage({ params }: Params) {
           <Eyebrow rule index={String(study.year)}>
             {study.client}
           </Eyebrow>
-          <h1 className="text-4xl font-semibold tracking-tight text-balance sm:text-5xl">
+          <h1 className="text-3xl font-semibold tracking-tight text-balance sm:text-5xl">
             {study.title}
           </h1>
           <p className="text-lg text-pretty text-muted-foreground">{study.summary}</p>
