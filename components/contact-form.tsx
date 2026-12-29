@@ -111,6 +111,7 @@ export function ContactForm() {
           id="name"
           name="name"
           autoComplete="name"
+          maxLength={100}
           required
           onInput={() => clearError("name")}
           defaultValue={state.values?.name}
