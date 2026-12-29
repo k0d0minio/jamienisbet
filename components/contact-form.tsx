@@ -43,6 +43,23 @@ export function ContactForm() {
   const service: ServiceId | null =
     !cleared && isServiceId(param) ? param : null
 
+  // A field's error goes away when the visitor types in it, until the next send.
+  // Keyed to the state the errors came from, so a new send brings them back.
+  const [dismissed, setDismissed] = useState<{
+    from: ContactState
+    fields: string[]
+  }>({ from: state, fields: [] })
+  const hidden = dismissed.from === state ? dismissed.fields : []
+  const clearError = (field: string) => {
+    if (hidden.includes(field)) return
+    setDismissed({ from: state, fields: [...hidden, field] })
+  }
+  const errors = {
+    name: hidden.includes("name") ? undefined : state.errors?.name,
+    email: hidden.includes("email") ? undefined : state.errors?.email,
+    message: hidden.includes("message") ? undefined : state.errors?.message,
+  }
+
   if (state.status === "success") {
     return (
       <Alert variant="success">
@@ -67,7 +84,7 @@ export function ContactForm() {
           <input type="hidden" name="service" value={service} />
           <div className="flex items-start justify-between gap-3 rounded-md border border-primary/30 bg-primary-soft px-4 py-3">
             <div className="flex flex-col gap-0.5">
-              <span className="text-xs font-medium tracking-wide text-muted-foreground uppercase">
+              <span className="text-xs font-medium tracking-wide text-foreground uppercase">
                 {t("serviceLabel")}
               </span>
               <span className="text-sm font-medium text-foreground">
@@ -77,7 +94,7 @@ export function ContactForm() {
             <button
               type="button"
               onClick={() => setCleared(true)}
-              className="inline-flex items-center gap-1 text-xs text-muted-foreground underline-offset-4 transition-colors hover:text-foreground hover:underline"
+              className="inline-flex items-center gap-1 text-xs text-foreground underline-offset-4 transition-colors hover:underline"
             >
               <X className="size-3.5" />
               {t("serviceClear")}
@@ -86,19 +103,23 @@ export function ContactForm() {
         </>
       )}
 
+      <p className="text-xs text-muted-foreground">{t("requiredNote")}</p>
+
       <div className="grid gap-2">
         <Label htmlFor="name">{t("name")}</Label>
         <Input
           id="name"
           name="name"
           autoComplete="name"
+          required
+          onInput={() => clearError("name")}
           defaultValue={state.values?.name}
-          aria-invalid={Boolean(state.errors?.name)}
-          aria-describedby={state.errors?.name ? "name-error" : undefined}
+          aria-invalid={Boolean(errors.name)}
+          aria-describedby={errors.name ? "name-error" : undefined}
         />
-        {state.errors?.name && (
+        {errors.name && (
           <p id="name-error" className="text-xs text-destructive">
-            {state.errors.name}
+            {errors.name}
           </p>
         )}
       </div>
@@ -110,13 +131,15 @@ export function ContactForm() {
           name="email"
           type="email"
           autoComplete="email"
+          required
+          onInput={() => clearError("email")}
           defaultValue={state.values?.email}
-          aria-invalid={Boolean(state.errors?.email)}
-          aria-describedby={state.errors?.email ? "email-error" : undefined}
+          aria-invalid={Boolean(errors.email)}
+          aria-describedby={errors.email ? "email-error" : undefined}
         />
-        {state.errors?.email && (
+        {errors.email && (
           <p id="email-error" className="text-xs text-destructive">
-            {state.errors.email}
+            {errors.email}
           </p>
         )}
       </div>
@@ -127,14 +150,16 @@ export function ContactForm() {
           id="message"
           name="message"
           rows={5}
+          required
+          onInput={() => clearError("message")}
           placeholder={t("messagePlaceholder")}
           defaultValue={state.values?.message}
-          aria-invalid={Boolean(state.errors?.message)}
-          aria-describedby={state.errors?.message ? "message-error" : undefined}
+          aria-invalid={Boolean(errors.message)}
+          aria-describedby={errors.message ? "message-error" : undefined}
         />
-        {state.errors?.message && (
+        {errors.message && (
           <p id="message-error" className="text-xs text-destructive">
-            {state.errors.message}
+            {errors.message}
           </p>
         )}
       </div>

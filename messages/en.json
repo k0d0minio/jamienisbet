@@ -194,6 +194,7 @@
     "email": "Email",
     "messageLabel": "What can I help with?",
     "messagePlaceholder": "A sentence or two about your project, your goal, and any timeline.",
+    "requiredNote": "All fields are needed.",
     "serviceLabel": "Enquiring about",
     "serviceClear": "Clear",
     "send": "Send message",
@@ -211,6 +212,7 @@
     },
     "status": {
       "success": "Thanks — your message is in. I'll get back to you within two working days.",
+      "successWithEmail": "Thanks — your message is in. I'll reply to {email} within two working days.",
       "successShort": "Thanks — I'll be in touch soon.",
       "sendFailed": "Something went wrong sending your message. Please try again, or email me directly."
     }

@@ -194,6 +194,7 @@
     "email": "Email",
     "messageLabel": "Em que posso ajudar?",
     "messagePlaceholder": "Uma frase ou duas sobre o seu projeto, o seu objetivo e eventuais prazos.",
+    "requiredNote": "Todos os campos são necessários.",
     "serviceLabel": "Pedido sobre",
     "serviceClear": "Limpar",
     "send": "Enviar mensagem",
@@ -211,6 +212,7 @@
     },
     "status": {
       "success": "Obrigado — a sua mensagem chegou. Respondo no prazo de dois dias úteis.",
+      "successWithEmail": "Obrigado — a sua mensagem chegou. Respondo para {email} no prazo de dois dias úteis.",
       "successShort": "Obrigado — entrarei em contacto em breve.",
       "sendFailed": "Algo correu mal ao enviar a sua mensagem. Tente novamente ou envie-me um email diretamente."
     }

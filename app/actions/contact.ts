@@ -125,7 +125,10 @@ export async function submitContact(
       "[contact] received (email not sent — RESEND_API_KEY unset, or contactFormNotification is missing an ID in emails/template-ids.ts):",
       { ...parsed.data, service: serviceLabel }
     )
-    return { status: "success", message: t("status.success") }
+    return {
+      status: "success",
+      message: t("status.successWithEmail", { email: parsed.data.email }),
+    }
   }
 
   const resend = new Resend(process.env.RESEND_API_KEY)
@@ -160,5 +163,8 @@ export async function submitContact(
     }
   }
 
-  return { status: "success", message: t("status.success") }
+  return {
+      status: "success",
+      message: t("status.successWithEmail", { email: parsed.data.email }),
+    }
 }
