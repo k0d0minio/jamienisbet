@@ -20,7 +20,7 @@ export async function Outcomes() {
           {items.map((outcome) => (
             <Card key={outcome.title} className="gap-4">
               <CardHeader>
-                <CardTitle className="text-xl">{outcome.title}</CardTitle>
+                <CardTitle as="h3" className="text-xl">{outcome.title}</CardTitle>
               </CardHeader>
               <CardContent className="text-sm text-muted-foreground">
                 {outcome.description}

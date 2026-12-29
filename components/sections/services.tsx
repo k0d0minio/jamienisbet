@@ -58,7 +58,7 @@ export async function Services() {
                   <div className="flex size-10 items-center justify-center rounded-md bg-primary-soft text-primary">
                     <Icon className="size-5" />
                   </div>
-                  <CardTitle className="text-xl">
+                  <CardTitle as="h3" className="text-xl">
                     {t(`items.${id}.title`)}
                   </CardTitle>
                 </CardHeader>
