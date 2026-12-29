@@ -54,7 +54,7 @@ export async function Problems() {
                 <CardContent className="flex flex-1 flex-col gap-4 text-sm text-muted-foreground">
                   <p>{t(`items.${id}.description`)}</p>
                   <div className="mt-auto flex flex-col gap-2">
-                    <span className="text-xs font-medium tracking-wide text-muted-foreground/80 uppercase">
+                    <span className="text-xs font-medium tracking-wide text-muted-foreground uppercase">
                       {t("coversLabel")}
                     </span>
                     <div className="flex flex-wrap gap-1.5">
