@@ -18,7 +18,7 @@ export default async function AdminPage() {
 
   return (
     <>
-      <AdminHeader user={user} />
+      <AdminHeader user={user} heading />
       {enquiries.length === 0 ? (
         <p className="text-muted-foreground">No enquiries yet.</p>
       ) : (
@@ -29,7 +29,7 @@ export default async function AdminPage() {
                 <div className="flex items-start justify-between gap-3">
                   <Link
                     href={`/admin/enquiries/${e.id}`}
-                    className="min-w-0 break-words font-medium underline-offset-4 hover:underline"
+                    className="min-w-0 break-words font-medium underline underline-offset-4"
                   >
                     {e.name}
                   </Link>
@@ -38,7 +38,7 @@ export default async function AdminPage() {
                   </div>
                 </div>
                 <div className="min-w-0 break-words">
-                  <StatusChange enquiry={e} />
+                  <StatusChange enquiry={e} dateOnly />
                 </div>
                 <p className="mt-1 break-words text-xs text-muted-foreground">
                   {date.format(e.createdAt)} · {e.email}
@@ -63,20 +63,20 @@ export default async function AdminPage() {
                     <td className="py-2 pr-4 whitespace-nowrap">
                       {date.format(e.createdAt)}
                     </td>
-                    <td className="py-2 pr-4">
+                    <td className="py-2 pr-4 whitespace-nowrap">
                       <Link
                         href={`/admin/enquiries/${e.id}`}
-                        className="font-medium underline-offset-4 hover:underline"
+                        className="font-medium underline underline-offset-4"
                       >
                         {e.name}
                       </Link>
                     </td>
-                    <td className="py-2 pr-4">{e.email}</td>
+                    <td className="py-2 pr-4 whitespace-nowrap">{e.email}</td>
                     <td className="py-2 pr-4">{e.service ?? "General"}</td>
                     <td className="py-2">
                       <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
                         <StatusBadge status={e.status} />
-                        <StatusChange enquiry={e} />
+                        <StatusChange enquiry={e} dateOnly />
                       </div>
                     </td>
                   </tr>

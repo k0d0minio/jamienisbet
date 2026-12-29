@@ -90,3 +90,11 @@ export function statusChangeText(e: Pick<Enquiry, "statusChangedAt" | "statusCha
   if (!e.statusChangedAt || !e.statusChangedBy) return null
   return `Changed ${changeDate.format(e.statusChangedAt)} by ${e.statusChangedBy}`
 }
+
+const changeDay = new Intl.DateTimeFormat("en-GB", { dateStyle: "medium", timeZone: "Europe/Lisbon" })
+
+/** The short form for the list: only the date of the last change. Null when the status never changed. */
+export function statusChangeDateText(e: Pick<Enquiry, "statusChangedAt" | "statusChangedBy">): string | null {
+  if (!e.statusChangedAt || !e.statusChangedBy) return null
+  return `Changed ${changeDay.format(e.statusChangedAt)}`
+}

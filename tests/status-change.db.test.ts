@@ -1,7 +1,7 @@
 import { afterAll, describe, expect, it } from "vitest"
 
 import { closeDb, db } from "@/lib/db"
-import { getEnquiry, listEnquiries, saveEnquiry, setEnquiryStatus, statusChangeText } from "@/lib/enquiries"
+import { getEnquiry, listEnquiries, saveEnquiry, setEnquiryStatus, statusChangeDateText, statusChangeText } from "@/lib/enquiries"
 
 // JAM-676: the admin page shows who changed the status of an enquiry, and when.
 const tag = `c${Date.now()}`
@@ -25,6 +25,20 @@ describe("statusChangeText", () => {
       statusChangedBy: "admin@example.com",
     })
     expect(text).toBe("Changed 4 Dec 2026, 14:05 by admin@example.com")
+  })
+})
+
+describe("statusChangeDateText", () => {
+  it("is null when the status never changed", () => {
+    expect(statusChangeDateText({ statusChangedAt: null, statusChangedBy: null })).toBeNull()
+  })
+
+  it("the list shows only the date of the change", () => {
+    const text = statusChangeDateText({
+      statusChangedAt: new Date("2026-12-04T14:05:00Z"),
+      statusChangedBy: "admin@example.com",
+    })
+    expect(text).toBe("Changed 4 Dec 2026")
   })
 })
 
