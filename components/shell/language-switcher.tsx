@@ -4,6 +4,7 @@ import { useParams } from "next/navigation"
 import { useTranslations } from "next-intl"
 import { Button } from "@/components/ui/button"
 
+import { cn } from "@/lib/utils"
 import { usePathname, useRouter } from "@/i18n/navigation"
 import { routing, localeShort, type Locale } from "@/i18n/routing"
 
@@ -33,9 +34,13 @@ export function LanguageSwitcher() {
           key={code}
           type="button"
           size="sm"
-          variant={code === active ? "secondary" : "ghost"}
+          variant="ghost"
           aria-pressed={code === active}
-          className="h-7 px-2 text-xs font-medium"
+          className={cn(
+            "h-7 px-2 text-xs font-medium",
+            code === active &&
+              "bg-foreground text-background hover:bg-foreground hover:text-background dark:hover:bg-foreground"
+          )}
           onClick={() => choose(code)}
         >
           {localeShort[code]}

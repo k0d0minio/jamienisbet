@@ -65,7 +65,7 @@ export function SiteHeader({
         <div className="flex items-center gap-1">
           <LanguageSwitcher />
           <ThemeToggle />
-          <Button asChild size="sm" className="hidden sm:inline-flex">
+          <Button asChild size="sm" className="hidden sm:inline-flex sm:min-w-48">
             <Link href={cta.href}>
               {cta.label}
               <ArrowRight />
