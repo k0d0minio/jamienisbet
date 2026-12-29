@@ -96,3 +96,11 @@ describe("the person of the copy", () => {
     }
   })
 })
+
+describe("the contact form copy", () => {
+  it.each(LOCALES)("%s has the required line and the success line with the address", (locale) => {
+    expect(messages[locale]["form.requiredNote"]).toBeTruthy()
+    expect(messages[locale]["form.status.successWithEmail"]).toContain("{email}")
+    expect(messages[locale]["form.status.successShort"]).toBeTruthy()
+  })
+})

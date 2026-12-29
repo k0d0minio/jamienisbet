@@ -75,7 +75,7 @@
   --color-destructive-foreground: var(--neutral-0);
 
   --color-border: var(--border);
-  --color-input: var(--border-strong);
+  --color-input: var(--text-3);
   --color-ring: var(--border-focus);
 
   /* interaction ramps for the brand hue (BRAND.md: hover shifts, press
