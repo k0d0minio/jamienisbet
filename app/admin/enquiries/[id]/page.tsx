@@ -56,6 +56,7 @@ export default async function EnquiryPage({ params }: { params: Promise<{ id: st
             <select
               id="status"
               name="status"
+              key={e.status}
               defaultValue={e.status}
               className="h-9 rounded-sm border border-input bg-transparent px-3 text-sm"
             >
