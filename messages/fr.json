@@ -287,6 +287,7 @@
     "ctaButton": "Prendre contact"
   },
   "notFound": {
+    "metaTitle": "Page introuvable",
     "eyebrow": "Introuvable",
     "title": "Cette page s'est égarée.",
     "body": "Le lien est peut-être ancien ou mal saisi. Remettons-vous sur la bonne voie.",

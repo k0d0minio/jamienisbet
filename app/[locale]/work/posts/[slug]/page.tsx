@@ -22,7 +22,10 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const { locale, slug } = await params
   const post = getPost(slug)
-  if (!post) return {}
+  if (!post) {
+    const t = await getTranslations({ locale, namespace: "notFound" })
+    return { title: t("metaTitle") }
+  }
   const path = `/work/posts/${post.slug}`
   return {
     title: post.title,

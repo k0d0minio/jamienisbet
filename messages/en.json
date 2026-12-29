@@ -287,6 +287,7 @@
     "ctaButton": "Get in touch"
   },
   "notFound": {
+    "metaTitle": "Page not found",
     "eyebrow": "Not found",
     "title": "That page wandered off.",
     "body": "The link might be old or mistyped. Let's get you back on track.",
