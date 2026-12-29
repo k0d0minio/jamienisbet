@@ -64,7 +64,7 @@ export async function Services() {
                 </CardHeader>
                 <CardContent className="flex flex-col gap-3 text-sm text-muted-foreground">
                   <p>{t(`items.${id}.description`)}</p>
-                  <p className="rounded-md border border-border bg-muted px-3 py-2 text-xs">
+                  <p className="rounded-md border border-border bg-muted px-3 py-2 text-xs text-[var(--text-2)]">
                     <span className="font-medium text-foreground">
                       {t("exampleLabel")}
                     </span>{" "}

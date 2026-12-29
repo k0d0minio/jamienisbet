@@ -86,7 +86,7 @@ export default async function CaseStudyPage({ params }: Params) {
         <div className="flex flex-col gap-4 rounded-lg border border-border bg-muted p-6 sm:flex-row sm:items-center sm:justify-between">
           <p className="text-pretty">
             {t("ctaLead")}{" "}
-            <span className="text-muted-foreground">{t("ctaTrail")}</span>
+            <span className="text-[var(--text-2)]">{t("ctaTrail")}</span>
           </p>
           <Button asChild className="w-fit shrink-0">
             <Link href="/#contact">
