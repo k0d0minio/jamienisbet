@@ -15,7 +15,7 @@ export const site = {
   // Nav items: hrefs are invariant; labels come from the "nav" message namespace
   // keyed by `id`.
   nav: [
-    { id: "work", href: "/#work" },
+    { id: "work", href: "/work" },
     { id: "about", href: "/#about" },
     { id: "contact", href: "/#contact" },
   ],
