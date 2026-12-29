@@ -33,10 +33,12 @@ export default async function AdminPage() {
                   >
                     {e.name}
                   </Link>
-                  <div className="flex shrink-0 flex-wrap items-center justify-end gap-x-3 gap-y-1">
+                  <div className="shrink-0">
                     <StatusBadge status={e.status} />
-                    <StatusChange enquiry={e} />
                   </div>
+                </div>
+                <div className="min-w-0 break-words">
+                  <StatusChange enquiry={e} />
                 </div>
                 <p className="mt-1 break-words text-xs text-muted-foreground">
                   {date.format(e.createdAt)} · {e.email}
