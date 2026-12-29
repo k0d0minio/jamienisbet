@@ -270,6 +270,7 @@
     "stack": "Stack",
     "outcome": "Outcome",
     "empty": "—",
+    "bodyInEnglish": "The full text of this project is in English.",
     "ctaLead": "Got a project like this?",
     "ctaTrail": "Let's talk about it.",
     "ctaButton": "Start a project"
