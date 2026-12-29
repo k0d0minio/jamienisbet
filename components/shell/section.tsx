@@ -45,12 +45,14 @@ export function SectionHeading({
   index,
   title,
   intro,
+  as: Heading = "h2",
   className,
 }: {
   eyebrow?: React.ReactNode
   index?: React.ReactNode
   title: React.ReactNode
   intro?: React.ReactNode
+  as?: "h1" | "h2"
   className?: string
 }) {
   return (
@@ -60,9 +62,9 @@ export function SectionHeading({
           {eyebrow}
         </Eyebrow>
       )}
-      <h2 className="text-3xl font-semibold tracking-tight text-balance sm:text-4xl">
+      <Heading className="text-3xl font-semibold tracking-tight text-balance sm:text-4xl">
         {title}
-      </h2>
+      </Heading>
       {intro && (
         <p className="text-lg text-pretty text-muted-foreground">{intro}</p>
       )}
