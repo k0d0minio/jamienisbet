@@ -5,6 +5,7 @@ import { z } from "zod"
 // t.raw). The client form only needs the types below.
 export type ContactMessages = {
   nameMin: string
+  nameMax: string
   emailRequired: string
   emailInvalid: string
   messageMin: string
@@ -13,7 +14,7 @@ export type ContactMessages = {
 
 export function makeContactSchema(m: ContactMessages) {
   return z.object({
-    name: z.string().trim().min(2, m.nameMin).max(100),
+    name: z.string().trim().min(2, m.nameMin).max(100, m.nameMax),
     email: z
       .string()
       .trim()

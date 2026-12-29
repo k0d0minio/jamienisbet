@@ -204,6 +204,7 @@
     "honeypotLabel": "Société",
     "errors": {
       "nameMin": "Indiquez-moi votre nom, s'il vous plaît.",
+      "nameMax": "Ce nom est un peu long — 100 caractères au maximum.",
       "emailRequired": "Un email pour que je puisse répondre.",
       "emailInvalid": "Cet email ne semble pas valide.",
       "messageMin": "Une phrase ou deux sur votre projet, s'il vous plaît.",

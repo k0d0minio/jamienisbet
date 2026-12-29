@@ -204,6 +204,7 @@
     "honeypotLabel": "Empresa",
     "errors": {
       "nameMin": "Diga-me o seu nome, por favor.",
+      "nameMax": "Esse nome é um pouco longo — 100 caracteres no máximo.",
       "emailRequired": "Um email para eu poder responder.",
       "emailInvalid": "Esse email não parece estar correto.",
       "messageMin": "Uma frase ou duas sobre o seu projeto, por favor.",
