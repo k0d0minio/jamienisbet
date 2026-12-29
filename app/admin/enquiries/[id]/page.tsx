@@ -58,7 +58,7 @@ export default async function EnquiryPage({ params }: { params: Promise<{ id: st
               name="status"
               key={e.status}
               defaultValue={e.status}
-              className="h-9 rounded-sm border border-input bg-transparent px-3 text-sm"
+              className="h-9 rounded-sm border border-input bg-transparent px-3 text-sm pointer-coarse:h-11 pointer-coarse:text-base"
             >
               {STATUSES.map((s) => (
                 <option key={s} value={s}>
@@ -66,7 +66,7 @@ export default async function EnquiryPage({ params }: { params: Promise<{ id: st
                 </option>
               ))}
             </select>
-            <Button type="submit" size="sm">
+            <Button type="submit" size="sm" className="pointer-coarse:h-11">
               Save
             </Button>
           </form>
