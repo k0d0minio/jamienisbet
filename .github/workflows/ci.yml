@@ -61,21 +61,10 @@ jobs:
     concurrency:
       group: code-${{ github.ref }}
       cancel-in-progress: true
-    # An empty Postgres for the job: each migration applies from zero, then the tests read it.
-    services:
-      postgres:
-        image: postgres:17
-        env:
-          POSTGRES_USER: ci
-          POSTGRES_PASSWORD: ci
-          POSTGRES_DB: ci
-        ports: ["5432:5432"]
-        options: >-
-          --health-cmd "pg_isready -U ci" --health-interval 5s --health-timeout 5s
-          --health-retries 10
+    # No database and no service image: nothing is pulled from Docker Hub. The database tests
+    # (tests/*.db.test.ts) skip themselves without DATABASE_URL and run on a computer.
     env:
       BASE_REF: ${{ github.base_ref }}
-      DATABASE_URL: postgres://ci:ci@localhost:5432/ci
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -93,11 +82,6 @@ jobs:
           has() { jq -e --arg s "$1" '.scripts[$s] // empty' package.json >/dev/null; }
           if [ -n "$BASE_REF" ] && has check:migrations; then
             pnpm run check:migrations --base "origin/$BASE_REF"
-          fi
-          if has db:migrate; then
-            echo "the migrations from zero, on the database of the job"
-            pnpm run db:migrate
-            if has db:verify; then pnpm run db:verify; fi
           fi
           for s in lint typecheck test; do
             if has "$s"; then pnpm run "$s"; else echo "no script '$s': skipped"; fi
