@@ -19,7 +19,7 @@ export async function TechPrinciples() {
           {items.map((item) => (
             <Card key={item.title} className="gap-3">
               <CardHeader>
-                <CardTitle className="text-lg">{item.title}</CardTitle>
+                <CardTitle as="h3" className="text-lg">{item.title}</CardTitle>
               </CardHeader>
               <CardContent className="text-sm text-muted-foreground">
                 {item.description}

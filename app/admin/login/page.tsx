@@ -11,7 +11,7 @@ export default async function LoginPage() {
     <div className="mx-auto max-w-sm pt-16">
       <Card>
         <CardHeader>
-          <CardTitle>Log in to the enquiries</CardTitle>
+          <CardTitle as="h1">Log in to the enquiries</CardTitle>
         </CardHeader>
         <CardContent>
           <LoginForm />
