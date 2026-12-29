@@ -16,13 +16,15 @@
     "home": "{name} — home",
     "startProject": "Start a project",
     "openMenu": "Open menu",
-    "closeMenu": "Close menu"
+    "closeMenu": "Close menu",
+    "navLabel": "Main"
   },
   "footer": {
     "tagline": "AI and software that take the admin off your plate — built to last, from {location}.",
     "getInTouch": "Get in touch",
     "techTeams": "For technical teams",
-    "copyright": "© {year} {name}. All rights reserved."
+    "copyright": "© {year} {name}. All rights reserved.",
+    "navLabel": "Footer"
   },
   "hero": {
     "title": "Get your time back. I build the software that runs the busywork for you.",
@@ -292,9 +294,14 @@
     "eyebrow": "Not found",
     "title": "That page wandered off.",
     "body": "The link might be old or mistyped. Let's get you back on track.",
-    "backHome": "Back home"
+    "backHome": "Back home",
+    "workLink": "See the work"
   },
   "og": {
     "headline": "Get your time back. Software that runs the busywork for you."
+  },
+  "admin": {
+    "loginTitle": "Log in to Enquiries",
+    "loggedOut": "You are logged out."
   }
 }

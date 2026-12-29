@@ -16,13 +16,15 @@
     "home": "{name} — accueil",
     "startProject": "Démarrer un projet",
     "openMenu": "Ouvrir le menu",
-    "closeMenu": "Fermer le menu"
+    "closeMenu": "Fermer le menu",
+    "navLabel": "Principale"
   },
   "footer": {
     "tagline": "De l'IA et des logiciels qui vous déchargent de l'administratif — conçus pour durer, depuis {location}.",
     "getInTouch": "Prendre contact",
     "techTeams": "Pour les équipes techniques",
-    "copyright": "© {year} {name}. Tous droits réservés."
+    "copyright": "© {year} {name}. Tous droits réservés.",
+    "navLabel": "Pied de page"
   },
   "hero": {
     "title": "Récupérez votre temps. Je construis le logiciel qui gère les corvées à votre place.",
@@ -292,9 +294,14 @@
     "eyebrow": "Introuvable",
     "title": "Cette page s'est égarée.",
     "body": "Le lien est peut-être ancien ou mal saisi. Remettons-vous sur la bonne voie.",
-    "backHome": "Retour à l'accueil"
+    "backHome": "Retour à l'accueil",
+    "workLink": "Voir les réalisations"
   },
   "og": {
     "headline": "Récupérez votre temps. Le logiciel qui gère les corvées à votre place."
+  },
+  "admin": {
+    "loginTitle": "Se connecter à Enquiries",
+    "loggedOut": "Vous êtes déconnecté."
   }
 }

@@ -52,7 +52,7 @@ export default async function TechPage({
           <div className="flex max-w-[var(--layout-md)] flex-col gap-6">
             <Link
               href="/"
-              className="inline-flex w-fit items-center gap-1.5 text-sm text-muted-foreground underline-offset-4 transition-colors hover:text-foreground"
+              className="inline-flex min-h-11 w-fit items-center gap-1.5 text-sm text-muted-foreground underline-offset-4 transition-colors hover:text-foreground"
             >
               <ArrowLeft className="size-4" />
               {t("backHome")}

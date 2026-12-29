@@ -32,7 +32,7 @@ export function PostCard({ post, date }: { post: Post; date: string }) {
         {post.summary}
       </CardContent>
 
-      <CardFooter className="justify-end">
+      <CardFooter className="items-end justify-end">
         <ArrowUpRight className="size-4 text-muted-foreground transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-primary" />
       </CardFooter>
     </Card>

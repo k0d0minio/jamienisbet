@@ -12,7 +12,7 @@ export async function Outcomes() {
       <Container className="flex flex-col gap-12">
         <SectionHeading
           eyebrow={t("eyebrow")}
-          index="02"
+          index="03"
           title={t("title")}
           intro={t("intro")}
         />

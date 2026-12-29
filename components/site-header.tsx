@@ -19,6 +19,7 @@ export function SiteHeader() {
       nav={site.nav.map((item) => ({ href: item.href, label: tNav(item.id) }))}
       cta={{ href: "/#contact", label: tHeader("startProject") }}
       menuLabels={{ open: tHeader("openMenu"), close: tHeader("closeMenu") }}
+      navLabel={tHeader("navLabel")}
     />
   )
 }

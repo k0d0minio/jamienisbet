@@ -54,7 +54,7 @@ export async function Problems() {
                 <CardContent className="flex flex-1 flex-col gap-4 text-sm text-muted-foreground">
                   <p>{t(`items.${id}.description`)}</p>
                   <div className="mt-auto flex flex-col gap-2">
-                    <span className="text-xs font-medium tracking-wide text-muted-foreground uppercase">
+                    <span className="text-xs font-medium text-muted-foreground">
                       {t("coversLabel")}
                     </span>
                     <div className="flex flex-wrap gap-1.5">
@@ -62,9 +62,10 @@ export async function Problems() {
                         <Link
                           key={service}
                           href={{ pathname: "/", query: { service }, hash: "contact" }}
-                          className="rounded-full border border-border bg-muted px-2.5 py-1 text-xs text-foreground/80 transition-colors hover:border-primary/40 hover:bg-primary-soft hover:text-primary"
+                          className="group inline-flex items-center gap-1 rounded-full border border-border bg-muted px-2.5 py-1 text-xs text-foreground/80 underline-offset-4 transition-colors hover:border-primary/40 hover:bg-primary-soft hover:text-primary"
                         >
                           {tServices(`items.${service}.title`)}
+                          <ArrowRight className="size-3 transition-transform group-hover:translate-x-0.5" />
                         </Link>
                       ))}
                     </div>

@@ -4,6 +4,14 @@ import { enquiries } from "@/db/schema"
 import { hasDatabase, orm } from "@/lib/db"
 
 export const STATUSES = ["new", "read", "answered", "archived"] as const
+/** What the admin reads for each stored value; the stored values stay as they are. */
+export const STATUS_LABELS = {
+  new: "New",
+  read: "Read",
+  answered: "Answered",
+  archived: "Archived",
+} as const satisfies Record<(typeof STATUSES)[number], string>
+
 export type EnquiryStatus = (typeof STATUSES)[number]
 
 export function isStatus(value: unknown): value is EnquiryStatus {

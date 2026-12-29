@@ -45,11 +45,11 @@ export async function Services() {
       <Container className="flex flex-col gap-12">
         <SectionHeading
           eyebrow={t("eyebrow")}
-          index="01"
+          index="02"
           title={t("title")}
           intro={t("intro")}
         />
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
           {SERVICE_IDS.map((id) => {
             const Icon = icons[id]
             return (
@@ -63,7 +63,7 @@ export async function Services() {
                   </CardTitle>
                 </CardHeader>
                 <CardContent className="flex flex-col gap-3 text-sm text-muted-foreground">
-                  <p>{t(`items.${id}.description`)}</p>
+                  <p className="text-pretty">{t(`items.${id}.description`)}</p>
                   <p className="rounded-md border border-border bg-muted px-3 py-2 text-xs text-[var(--text-2)]">
                     <span className="font-medium text-foreground">
                       {t("exampleLabel")}
