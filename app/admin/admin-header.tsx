@@ -15,7 +15,7 @@ export function AdminHeader({ user }: { user: AdminUser }) {
           {user.email} · <span data-testid="role">{user.role}</span>
         </span>
         <form action={logout}>
-          <Button type="submit" variant="outline" size="sm">
+          <Button type="submit" variant="outline" size="sm" className="pointer-coarse:h-11">
             Log out
           </Button>
         </form>
