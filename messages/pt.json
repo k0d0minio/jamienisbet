@@ -287,6 +287,7 @@
     "ctaButton": "Entrar em contacto"
   },
   "notFound": {
+    "metaTitle": "Página não encontrada",
     "eyebrow": "Não encontrado",
     "title": "Esta página perdeu-se.",
     "body": "O link pode estar desatualizado ou mal escrito. Vamos pô-lo de volta no caminho.",
