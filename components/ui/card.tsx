@@ -32,11 +32,16 @@ function CardTitle({
   as: Component = "div",
   className,
   ...props
-}: React.ComponentProps<"div"> & { as?: "div" | "h1" | "h2" | "h3" }) {
+}: React.ComponentProps<"div"> & { as?: "div" | "h1" | "h3" }) {
   return (
     <Component
       data-slot="card-title"
-      className={cn("leading-none font-semibold", className)}
+      className={cn(
+        "leading-none font-semibold",
+        // Headings get tracking-tight from the brand base; keep the div's look.
+        Component !== "div" && "tracking-normal",
+        className
+      )}
       {...props}
     />
   )
