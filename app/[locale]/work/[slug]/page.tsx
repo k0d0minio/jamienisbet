@@ -117,7 +117,10 @@ function BadgeRow({ items, emptyLabel }: { items: string[]; emptyLabel: string }
   return (
     <div className="flex flex-wrap gap-1.5">
       {items.map((item) => (
-        <Badge key={item} variant="secondary">
+        <Badge
+          key={item}
+          variant="secondary"
+          className="min-w-0 max-w-full shrink whitespace-normal break-words text-start leading-normal">
           {item}
         </Badge>
       ))}
