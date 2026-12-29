@@ -76,7 +76,12 @@ export default async function CaseStudyPage({ params }: Params) {
           </Meta>
         </dl>
 
-        <Markdown>{study.body}</Markdown>
+        <div className="flex flex-col gap-4">
+          {locale !== "en" ? (
+            <p className="text-sm text-muted-foreground">{t("bodyInEnglish")}</p>
+          ) : null}
+          <Markdown lang={locale !== "en" ? "en" : undefined}>{study.body}</Markdown>
+        </div>
 
         <div className="flex flex-col gap-4 rounded-lg border border-border bg-muted p-6 sm:flex-row sm:items-center sm:justify-between">
           <p className="text-pretty">
