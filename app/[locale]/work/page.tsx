@@ -48,6 +48,7 @@ export default async function WorkPage({
     <Section>
       <Container className="flex flex-col gap-12">
         <SectionHeading
+          as="h1"
           eyebrow={t("eyebrow")}
           title={t("title")}
           intro={t("intro")}
