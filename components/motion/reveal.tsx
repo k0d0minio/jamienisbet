@@ -76,7 +76,7 @@ function Reveal({ as = "div", mount = false, delay = 0, className, children, ...
     // Typed as a div so the plain prop set spreads without a per-tag clash.
     const Plain = as as "div"
     return (
-      <Plain className={className} {...props}>
+      <Plain className={className} data-reveal="" {...props}>
         {children}
       </Plain>
     )
@@ -85,6 +85,7 @@ function Reveal({ as = "div", mount = false, delay = 0, className, children, ...
   return (
     <Comp
       className={cn(className)}
+      data-reveal=""
       initial={{ opacity: 0, y: DISTANCE }}
       {...(mount ? { animate: { opacity: 1, y: 0 } } : { whileInView: { opacity: 1, y: 0 }, viewport: VIEWPORT })}
       transition={{ duration: DURATION, ease: EASE_OUT, delay }}
@@ -103,7 +104,7 @@ function RevealGroup({ as = "div", mount = false, delay = 0, className, children
     // Typed as a div so the plain prop set spreads without a per-tag clash.
     const Plain = as as "div"
     return (
-      <Plain className={className} {...props}>
+      <Plain className={className} data-reveal="" {...props}>
         {children}
       </Plain>
     )
@@ -112,6 +113,7 @@ function RevealGroup({ as = "div", mount = false, delay = 0, className, children
   return (
     <Comp
       className={cn(className)}
+      data-reveal=""
       variants={group}
       initial="hidden"
       {...(mount ? { animate: "show" } : { whileInView: "show", viewport: VIEWPORT })}
@@ -131,14 +133,14 @@ function RevealItem({ as = "div", className, children, ...props }: Omit<RevealPr
     // Typed as a div so the plain prop set spreads without a per-tag clash.
     const Plain = as as "div"
     return (
-      <Plain className={className} {...props}>
+      <Plain className={className} data-reveal="" {...props}>
         {children}
       </Plain>
     )
   }
 
   return (
-    <Comp className={cn(className)} variants={item} {...(props as object)}>
+    <Comp className={cn(className)} data-reveal="" variants={item} {...(props as object)}>
       {children}
     </Comp>
   )
